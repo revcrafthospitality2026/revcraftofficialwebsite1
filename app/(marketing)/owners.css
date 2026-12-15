@@ -158,3 +158,39 @@
  .live-weather {top:calc(var(--nav) + .85rem);font-size:.817rem;min-height:40px;}
  .weather-place select {min-height:40px;}
 }
+
+.market-picker {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  margin-top: .35rem;
+}
+.market-picker select, .audit .market-picker select {
+  appearance: none;
+  width: 100%;
+  min-height: 48px;
+  padding: .65rem 2.7rem;
+  margin: 0;
+  border: 1px solid #a2ab9f;
+  border-radius: .85rem;
+  color: var(--pine);
+  background: #fffdf7;
+  cursor: pointer;
+  font: 600 1rem/1.5 Manrope, sans-serif;
+}
+.market-picker select:hover { border-color: var(--pine); }
+.market-picker svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.15rem;
+  height: 1.15rem;
+  color: #826029;
+  pointer-events: none;
+}
+.market-picker svg:first-child { left: .9rem; }
+.market-picker svg:last-child { right: .9rem; }
+.plan-inputs { min-width: 0; }
+@media (max-width: 890px) {
+  .plan-inputs .switches { width: 100%; }
+}

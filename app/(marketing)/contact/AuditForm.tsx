@@ -1,11 +1,11 @@
 "use client";
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { CONTACT } from "@/lib/constants";
+import { CONTACT, HOTEL_MARKETING } from "@/lib/constants";
+import { MarketSelect, popular, regionOf } from "../GuestMarkets";
 import { useDraft } from "../Enquiries";
 
 const properties = ["Coorg", "Wayanad", "Ooty"];
-const cities = ["Bengaluru", "Hyderabad", "Chennai"];
 
 function Form({
   place = "",
@@ -18,6 +18,13 @@ function Form({
   const [destination, setDestination] = useState(
     properties.includes(place) ? place : "",
   );
+  const [selectedCities, setSelectedCities] = useState(() => [
+    ...new Set(markets.filter((city) => regionOf(city))),
+  ]);
+  const cities = [
+    ...popular,
+    ...selectedCities.filter((city) => !popular.includes(city)),
+  ];
   const other = destination === "other";
   function review(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -93,16 +100,31 @@ function Form({
               type="checkbox"
               name="market"
               value={city}
-              defaultChecked={markets.includes(city)}
+              checked={selectedCities.includes(city)}
+              onChange={(e) =>
+                setSelectedCities(
+                  e.target.checked
+                    ? [...selectedCities, city]
+                    : selectedCities.filter((item) => item !== city),
+                )
+              }
             />
             {city}
           </label>
         ))}
+        <MarketSelect
+          value=""
+          onSelect={(city) => setSelectedCities([...selectedCities, city])}
+          exclude={selectedCities}
+        />
       </fieldset>
       <label>
         Where would you like help?
         <select id="interest" name="interest">
           <option>Hotel marketing audit</option>
+          {HOTEL_MARKETING.map((service) => (
+            <option key={service.id}>{service.title}</option>
+          ))}
           <option>Google Ads</option>
           <option>Meta Ads</option>
           <option>ChatGPT Ads</option>

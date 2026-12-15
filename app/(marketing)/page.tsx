@@ -74,8 +74,8 @@ export default function Page() {
             <div>
               <h2>Reach more guests</h2>
               <p>
-                We show your ads to travellers in Bengaluru, Hyderabad and
-                Chennai.
+                Reach travellers across Karnataka, Tamil Nadu, Andhra Pradesh
+                and North India, as well as Hyderabad.
               </p>
             </div>
           </article>

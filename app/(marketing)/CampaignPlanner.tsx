@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import { MarketSelect, popular, regionOf } from "./GuestMarkets";
+
 const ads = {
   Coorg: {
     Bengaluru:
@@ -29,10 +31,21 @@ const ads = {
   },
 };
 const places = Object.keys(ads) as (keyof typeof ads)[];
-const cities = Object.keys(ads.Coorg) as (keyof typeof ads.Coorg)[];
+function sampleAd(place: keyof typeof ads, city: string) {
+  if (city === "Bengaluru" || city === "Hyderabad" || city === "Chennai")
+    return ads[place][city];
+  const region = regionOf(city);
+  if (region === "North India")
+    return `Planning a trip south from ${city}? Compare three-night stays in ${place}, transfer options and places to explore nearby.`;
+  if (region === "Andhra Pradesh")
+    return `From ${city} to ${place} with the family? Check room layouts, meal options and the total price for your dates.`;
+  if (region === "Tamil Nadu")
+    return `Taking a break from ${city}? Find a stay in ${place} with room for everyone. Check available dates and breakfast options.`;
+  return `A weekend away from ${city}? Explore two-night stays in ${place} and check parking, check-in times and rates.`;
+}
 export function CampaignPlanner() {
   const [place, setPlace] = useState(places[0]);
-  const [city, setCity] = useState(cities[0]);
+  const [city, setCity] = useState(popular[0]);
   return (
     <section className="section planner" id="campaigns">
       <div className="wrap">
@@ -55,7 +68,7 @@ export function CampaignPlanner() {
             </fieldset>
             <fieldset className="switches">
               <legend>Where are your guests coming from?</legend>
-              {cities.map((item) => (
+              {popular.map((item) => (
                 <button
                   key={item}
                   type="button"
@@ -65,6 +78,10 @@ export function CampaignPlanner() {
                   {item}
                 </button>
               ))}
+              <MarketSelect
+                value={popular.includes(city) ? "" : city}
+                onSelect={setCity}
+              />
             </fieldset>
           </div>
           <div className="ideas" aria-live="polite" aria-atomic="true">
@@ -72,7 +89,7 @@ export function CampaignPlanner() {
               <div className="eyebrow">
                 Sample ad · {city} to {place}
               </div>
-              <blockquote>“{ads[place][city]}”</blockquote>
+              <blockquote>“{sampleAd(place, city)}”</blockquote>
               <div className="plan-actions">
                 <Link
                   href={{
