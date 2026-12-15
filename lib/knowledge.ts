@@ -10,20 +10,55 @@ export type Topic = {
   answer: string;
 };
 
-const listServices = SERVICES.map((s) => s.title).join(", ");
+const overview = "We manage booking sites, rates and availability, build hotel websites and run ads to attract direct bookings. We also help with influencers, trade show visits and guest reviews.";
 
 const topics: Topic[] = [
+  {
+    id: "pricing",
+    keywords: ["price","pricing","how much","charges","fees","cost","quote","packages","budget"],
+    answer: "We don’t list fixed prices. For a quote, share your property location, room count and the services you need with our team on WhatsApp.",
+  },
+  {
+    id: "guest-markets",
+    keywords: ["guest cities","guest markets","target cities","target markets","guest locations","guests from","north india","karnataka","tamil nadu","andhra","hyderabad","bengaluru","bangalore","chennai","delhi"],
+    answer: "The campaign planner covers 47 guest cities across Karnataka, Tamil Nadu, Andhra Pradesh and North India, plus Hyderabad. Pick a city to preview an ad for your property.",
+  },
+  {
+    id: "destinations",
+    keywords: ["destinations","areas","where do you work","where do you operate","locations","coorg","wayanad","ooty","where do you serve"],
+    answer: "We focus on hotels, homestays and resorts in Coorg, Wayanad and Ooty. If your property is elsewhere, choose Another destination on the contact form and tell us the town.",
+  },
+  {
+    id: "advertising",
+    keywords: ["google ads","meta ads","chatgpt ads","advertising","digital marketing","facebook","instagram","ads"],
+    answer: "Google Ads can reach people searching for stays. Meta Ads can show your property on Facebook and Instagram. We can also check eligibility for a ChatGPT Ads pilot.",
+  },
+  {
+    id: "seo",
+    keywords: ["seo","website","google ranking"],
+    answer: "We help guests find your hotel in search, compare rooms on mobile and book through your website or WhatsApp.",
+  },
+  {
+    id: "office",
+    keywords: ["office","address","based","located","office location"],
+    answer: `Our registered office is at ${CONTACT.locationLabel}.`,
+  },
+  {
+    id: "audit",
+    keywords: ["callback","call back","audit","get started","sign up"],
+    answer: "Use Request a callback in the footer, or open the contact form to request a hotel marketing audit. You can review your message before sending it on WhatsApp.",
+  },
   { id: "influencer-marketing", keywords: ["influencer", "creator visit", "creator marketing"], answer: "Work with travel creators who reach your ideal guests. Track enquiries from each visit. Which guests would you like to reach? Share your property location, preferred stay dates and the experience you want to feature." },
   { id: "trade-show-visits", keywords: ["trade show", "trade fair", "travel expo", "trade exhibition"], answer: "Meet travel agents and tour operators, present your property and follow up on group enquiries. Share the event you have in mind, your room count and the types of groups you can host." },
   { id: "performance-marketing", keywords: ["performance marketing", "performance ads", "cost per booking", "return on ad spend"], answer: "See which ads bring confirmed bookings and where to spend your next rupee. Share your target dates, current advertising budget and how your team records bookings." },
   {
     id: "services-overview",
-    keywords: ["service", "services", "what do you do", "what does revcraft", "offer"],
-    answer: `RevCraft Hospitality covers ${listServices}. In short: we manage OTA distribution and channel synchronization, build hospitality websites and booking engines, automate guest communication, and run AI-powered review management. Ask me about any of these and I can go deeper.`,
+    keywords: ["service", "services", "what do you offer", "what do you do", "what does revcraft", "offer"],
+    answer: overview,
   },
   {
     id: "ota-management",
-    keywords: ["ota", "online travel agenc", "booking.com", "expedia", "distribution"],
+    keywords: ["ota", "otas", "ota management", "makemytrip", "goibibo", "agoda", "online travel agenc", "booking.com", "expedia", "distribution"],
     answer: `OTA management is the day-to-day work of keeping your listings on platforms like ${OTA_PLATFORMS.slice(0, 4).map((o) => o.name).join(", ")} and others accurate — content, pricing, promotions and performance — so every channel represents your property consistently. RevCraft handles this as an ongoing service, not a one-time setup.`,
   },
   {
@@ -38,7 +73,7 @@ const topics: Topic[] = [
   },
   {
     id: "ai-review-management",
-    keywords: ["review management", "ai review", "review analysis", "sentiment"],
+    keywords: ["ai reviews", "review management", "ai review", "review analysis", "sentiment"],
     answer: `AI review management is how RevCraft turns guest reviews into a clear operational picture: each review is read for sentiment (positive, negative, neutral) and topic (cleanliness, staff, food, location, rooms, service, value, facilities), then surfaced as insight your team can act on.`,
   },
   {
@@ -94,7 +129,7 @@ const topics: Topic[] = [
   {
     id: "contact",
     keywords: ["contact", "phone", "call", "email", "whatsapp", "reach", "talk to revcraft", "location", "address"],
-    answer: `You can reach RevCraft Hospitality by phone or WhatsApp at ${CONTACT.phoneDisplay}, or by email at ${CONTACT.email}. I can open any of those for you from the quick actions below, or the contact buttons on this page.`,
+    answer: `Call or WhatsApp ${CONTACT.phoneDisplay}, or email ${CONTACT.email}.`,
   },
   {
     id: "about",
@@ -103,11 +138,9 @@ const topics: Topic[] = [
   },
 ];
 
-const GREETING =
-  "Hello, I'm Arun. I can answer questions about RevCraft's services, OTA and channel management, AI review management, our clients, or Mystery Maze Resort in Wayanad. What would you like to know?";
+const GREETING = "Hi, I’m Arun, RevCraft’s virtual assistant. What would you like to know about marketing your property?";
 
-const FALLBACK =
-  "I don't have that information yet. I can connect you with the RevCraft team — use the contact options below, or ask me about services, OTA management, AI reviews, clients, or Mystery Maze Resort.";
+const FALLBACK = "I don’t have that detail. You can ask our team on WhatsApp or call us below.";
 
 export function getGreeting() {
   return GREETING;
@@ -121,14 +154,14 @@ export function findAnswer(rawQuery: string): string {
   const query = rawQuery.trim().toLowerCase();
   if (!query) return FALLBACK;
 
-  if (["hi", "hello", "hey", "hola"].some((g) => query === g || query.startsWith(g + " "))) {
+  if (/^(hi|hello|hey|hola|namaste)( arun)?[.!? ]*$/.test(query)) {
     return GREETING;
   }
 
   let best: { topic: Topic; score: number } | null = null;
   for (const topic of topics) {
     for (const kw of topic.keywords) {
-      if (query.includes(kw)) {
+      if (kw === "ota" ? /\bota\b/.test(query) : query.includes(kw)) {
         const score = kw.length;
         if (!best || score > best.score) {
           best = { topic, score };
@@ -176,11 +209,13 @@ Rates and live availability change — always direct guests to mysterymazeresort
 Phone/WhatsApp: ${CONTACT.phoneDisplay} · Email: ${CONTACT.email}`;
 }
 
-export const QUICK_ACTIONS: { label: string; query: string }[] = [
-  { label: "Services", query: "What services does RevCraft provide?" },
-  { label: "OTA Management", query: "What is OTA management?" },
-  { label: "AI Reviews", query: "What is AI review management?" },
-  { label: "Clients", query: "Tell me about RevCraft's clients." },
-  { label: "Mystery Maze Resort", query: "Tell me about Mystery Maze Resort." },
-  { label: "Contact RevCraft", query: "How can I contact RevCraft?" },
+export const QUICK_ACTIONS = [
+  { label: "Services", query: "What services do you offer?" },
+  { label: "OTA management", query: "How do you manage OTAs?" },
+  { label: "Pricing", query: "How much does it cost?" },
+  { label: "Destinations", query: "Which destinations do you cover?" },
+  { label: "Guest cities", query: "Which guest cities can I target?" },
+  { label: "Advertising", query: "Which advertising channels can I use?" },
+  { label: "Office address", query: "Where is your office?" },
+  { label: "Contact", query: "How can I contact RevCraft?" },
 ];

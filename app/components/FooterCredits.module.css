@@ -4,13 +4,13 @@
   align-items: center;
   gap: 0.5rem 1rem;
   border-top: 1px solid rgb(255 255 255 / 20%);
-  padding-block: 1.25rem;
+  padding-block: 1.25rem calc(5.5rem + env(safe-area-inset-bottom));
   color: #dde3da;
   font-size: 0.875rem;
   line-height: 1.55;
 }
 
-.credits span:first-child {
+.credits span:first-of-type {
   grid-column: 2;
   text-align: center;
 }
@@ -24,11 +24,31 @@
   font-weight: 700;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .credits {
     display: flex;
     flex-direction: column;
     text-align: center;
     text-wrap: balance;
+  }
+}
+
+.credits nav {
+  display: flex;
+  gap: 0.4rem 1rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+}
+.credits a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+.credits a:hover {
+  color: #edc480;
+  text-decoration: underline;
+}
+@media (max-width: 960px) {
+  .credits nav {
+    justify-content: center;
   }
 }

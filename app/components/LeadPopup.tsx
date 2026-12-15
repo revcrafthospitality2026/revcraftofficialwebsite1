@@ -223,7 +223,13 @@ function Callback({ hasDock }: { hasDock: boolean }) {
                   <MessageCircle aria-hidden /> Continue to WhatsApp
                 </button>
                 <p className={styles.note}>
-                  Review your request in WhatsApp, then tap Send.
+                  Review your request in WhatsApp, then tap Send.{" "}
+                  <a
+                    href="/privacy-policy"
+                    style={{ textDecoration: "underline" }}
+                  >
+                    Privacy Policy
+                  </a>
                 </p>
               </form>
             )}

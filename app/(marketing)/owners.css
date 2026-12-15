@@ -194,3 +194,4 @@
 @media (max-width: 890px) {
   .plan-inputs .switches { width: 100%; }
 }
+.legal-copy p + h2 { margin-top: 2rem; }

@@ -1,3 +1,4 @@
+import ChatAgent from "@/app/components/ChatAgent";
 import FooterCredits from "@/app/components/FooterCredits";
 import LeadPopup from "@/app/components/LeadPopup";
 import type { Viewport } from "next";
@@ -186,6 +187,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </footer>
         </Enquiries>
+        <ChatAgent />
       </body>
     </html>
   );

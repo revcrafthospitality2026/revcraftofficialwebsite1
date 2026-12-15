@@ -1,0 +1,237 @@
+.launch,
+.panel {
+  font:
+    500 15px/1.55 Manrope,
+    sans-serif;
+  color: #102d25;
+}
+.launch {
+  position: fixed;
+  right: clamp(14px, 2vw, 30px);
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  background: #10362c;
+  color: #fffcf4;
+  border: 1px solid #e4c285;
+  border-radius: 40px;
+  font-weight: 700;
+  padding: 13px 19px;
+  box-shadow: 0 5px 23px #03191136;
+}
+.launch svg {
+  color: #f4cd87;
+  width: 22px;
+  height: 22px;
+}
+.launch:hover,
+.top button:hover {
+  background: #245142;
+}
+:global(body):has(
+    [aria-labelledby="callback-title"],
+    dialog[open],
+    [aria-controls="nav"][aria-expanded="true"]
+  )
+  .launch {
+  visibility: hidden;
+}
+@media (max-width: 1023px) {
+  .launch[data-dock] {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 1024px) {
+  .launch[data-dock] {
+    right: 86px;
+  }
+}
+.panel {
+  position: fixed;
+  inset: auto 20px 20px auto;
+  margin: 0;
+  padding: 0;
+  width: min(390px, calc(100vw - 40px));
+  height: min(605px, calc(100dvh - 40px));
+  max-height: none;
+  max-width: none;
+  background: #f8f6ee;
+  border: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 14px 70px #00150d55;
+}
+.panel[open] {
+  display: flex;
+  flex-direction: column;
+}
+.panel::backdrop {
+  background: #041e1944;
+  backdrop-filter: none;
+}
+.panel button {
+  cursor: pointer;
+  font-family: inherit;
+}
+.panel svg {
+  width: 19px;
+  height: 19px;
+}
+.top,
+.bottom form,
+.bottom > div,
+.bottom a,
+.topics {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.top {
+  background: #10362c;
+  color: white;
+  padding: 16px 18px;
+  flex-shrink: 0;
+}
+.top span,
+.top button,
+.bottom button {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+}
+.top span {
+  background: #efcf97;
+  color: #10362c;
+  font:
+    italic 26px Georgia,
+    serif;
+}
+.top strong {
+  font:
+    400 24px/1.15 Fraunces,
+    Georgia,
+    serif;
+}
+.top small {
+  display: block;
+  color: #e6e7dd;
+}
+.top button {
+  background: transparent;
+  border: 0;
+  color: white;
+  margin-left: auto;
+}
+.scroll {
+  overflow: auto;
+  flex: 1;
+  overscroll-behavior: contain;
+  padding: 16px;
+}
+.bubble {
+  background: white;
+  border: 1px solid #e2e3d8;
+  border-radius: 15px 15px 15px 3px;
+  padding: 11px 14px;
+  max-width: 94%;
+  width: fit-content;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.bubble[data-role="user"] {
+  background: #154736;
+  color: white;
+  margin-left: auto;
+  border-radius: 15px 15px 3px 15px;
+}
+.topics {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.topics button {
+  background: #fffdf7;
+  color: #184434;
+  border: 1px solid #c3beaa;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 650;
+  min-height: 37px;
+  padding: 6px 12px;
+}
+.topics button:hover {
+  background: #f8e4bf;
+}
+.bottom {
+  padding: 12px 15px max(12px, env(safe-area-inset-bottom));
+  background: white;
+  border-top: 1px solid #deded4;
+}
+.bottom input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  color: #102d25;
+  border: 1px solid #b4beb1;
+  border-radius: 30px;
+  padding: 10px 14px;
+  background: white;
+}
+.bottom button {
+  background: #123d30;
+  border: none;
+  color: white;
+}
+.bottom button:disabled {
+  opacity: 0.48;
+}
+.bottom > div {
+  justify-content: space-around;
+  margin-top: 8px;
+}
+.bottom a {
+  font-size: 13px;
+  font-weight: 700;
+  gap: 5px;
+  min-height: 34px;
+  color: #164233;
+  text-decoration: none;
+}
+.bottom a:hover {
+  text-decoration: underline;
+}
+.bottom small {
+  display: block;
+  font-size: 12px;
+  margin-top: 6px;
+}
+@media (max-width: 500px) {
+  .panel {
+    inset: auto 0 0;
+    width: 100%;
+    height: min(640px, 96dvh);
+    border-radius: 22px 22px 0 0;
+  }
+  .launch {
+    padding: 11px 15px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 500px) {
+  .top {
+    padding: 4px 12px;
+  }
+  .bottom {
+    padding-block: 5px;
+  }
+  .top small {
+    display: none;
+  }
+}

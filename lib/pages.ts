@@ -1,4 +1,23 @@
 export const pages = {
+  "/privacy-policy": {
+    name: "Privacy Policy | RevCraft Hospitality",
+    description:
+      "How RevCraft Hospitality handles website enquiries, callback details, WhatsApp drafts, chat messages, browser preferences and privacy requests.",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Privacy Policy", "/privacy-policy"],
+    ],
+  },
+  "/terms-and-conditions": {
+    name: "Terms and Conditions | RevCraft Hospitality",
+    description:
+      "Read the terms for using RevCraft Hospitality’s website, campaign examples, chatbot, service enquiries and links to third-party platforms.",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Terms and Conditions", "/terms-and-conditions"],
+    ],
+  },
+
   "/services/influencer-marketing": {
     name: "Influencer Marketing for Hotels | RevCraft",
     description:
