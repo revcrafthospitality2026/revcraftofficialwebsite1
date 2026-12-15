@@ -38,8 +38,8 @@ export default function Page() {
               <br /> <em>your hotel or resort.</em>
             </h1>
             <p>
-              We run your ads, manage your listings on MakeMyTrip and
-              Booking.com, and help guests book directly with you.
+              We run your ads, manage your listings across all major hotel
+              booking sites, and help guests book directly with you.
             </p>
             <div className="actions">
               <a
@@ -209,13 +209,14 @@ export default function Page() {
             </details>
             <details>
               <summary>
-                Can I keep using MakeMyTrip and Booking.com?
+                Can you manage all the booking sites I use?
                 <span className="plus"></span>
               </summary>
               <p>
-                Yes. We can manage your existing listings and check how your
-                booking software updates room prices and availability. Guests
-                can also contact you directly.
+                Yes. We manage listings on MakeMyTrip, Booking.com, Goibibo,
+                Agoda, Expedia and other online travel agencies (OTAs). We
+                also keep room rates and availability up to date across
+                your booking sites.
               </p>
             </details>
             <details>
