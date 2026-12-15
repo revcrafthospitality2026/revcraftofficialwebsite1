@@ -1,3 +1,4 @@
+import LeadPopup from "@/app/components/LeadPopup";
 import type { Viewport } from "next";
 import Link from "next/link";
 import { CONTACT } from "@/lib/constants";
@@ -128,6 +129,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <Link href="/solutions">Solutions &amp; chat</Link>
                 <Link href="/ai-review-management">AI review demo</Link>
                 <Link href="/contact">Contact us</Link>
+                <LeadPopup />
                 <Link href="/guides/wayanad-resort-marketing">
                   Wayanad marketing guide
                 </Link>

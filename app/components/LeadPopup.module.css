@@ -1,0 +1,203 @@
+.launch {
+  display: block;
+  margin-top: 0.6rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.launch:hover {
+  color: #edc480;
+  text-decoration: underline;
+}
+.panel {
+  position: fixed;
+  z-index: 60;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  right: 24px;
+  width: min(386px, calc(100% - 28px));
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #e4ddcd;
+  border-radius: 22px;
+  box-shadow:
+    0 12px 55px #071f1940,
+    0 2px 8px #071f1910;
+  padding: 24px 24px 8px;
+  background: #fbfaf5;
+  color: #102e26;
+  font:
+    500 15px/1.45 Manrope,
+    sans-serif;
+  text-align: left;
+}
+.panel button {
+  cursor: pointer;
+  border: 0;
+  font-family: inherit;
+}
+.panel .close {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #193a30;
+  background: #eeede4;
+}
+.panel .close:hover {
+  background: #e2e5d8;
+}
+.close svg,
+.cta svg {
+  width: 20px;
+  height: 20px;
+}
+.brand {
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 0.145em;
+  font-weight: 800;
+  color: #876427;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.brand::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+.panel h2 {
+  margin: 15px 0 7px;
+  max-width: 15ch;
+  font:
+    400 33px/1.06 Fraunces,
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  color: #102e26;
+  text-wrap: balance;
+}
+.panel p {
+  margin: 0;
+  color: #465b53;
+  font-size: 14px;
+}
+.panel form {
+  margin-top: 15px;
+  display: grid;
+  gap: 10px;
+}
+.panel label {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+}
+.panel label span {
+  color: #94401d;
+}
+.panel small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #52655e;
+}
+.panel input {
+  width: 100%;
+  padding: 9px 12px;
+  margin-top: 4px;
+  border-radius: 9px;
+  border: 1px solid #bdc9c2;
+  color: #102e26;
+  background: white;
+  display: block;
+  font:
+    500 16px/1.35 Manrope,
+    sans-serif;
+}
+.panel input::placeholder {
+  font-size: 14px;
+  color: #687770;
+}
+.panel :focus-visible {
+  outline: 2px solid #a2752d;
+  outline-offset: 2px;
+}
+.panel .cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 28px;
+  background: #103d30;
+  color: #fffdf5;
+  font-size: 15px;
+  font-weight: 700;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 14px;
+}
+.panel form .cta {
+  margin-top: 5px;
+}
+.panel .cta:hover {
+  background: #195540;
+}
+.panel .note {
+  text-align: center;
+  font-size: 12px;
+}
+.panel .disable {
+  display: block;
+  margin: 0 auto;
+  background: none;
+  color: #42574f;
+  font-size: 13px;
+  min-height: 40px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .panel {
+    right: 14px;
+    padding: 20px 18px 5px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 30px);
+  }
+  .panel h2 {
+    font-size: 28px;
+    margin-top: 13px;
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: pop-in 0.23s ease-out;
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+/* Keep the Solutions contact dock and chat accessible beside the form. */
+.panel[data-dock] {
+  left: 24px;
+  right: auto;
+}
+@media (max-width: 1023px) {
+  .panel[data-dock] {
+    left: 14px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 96px - env(safe-area-inset-bottom));
+  }
+}

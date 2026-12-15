@@ -35,6 +35,7 @@ let total = 0;
 for (const path of paths) {
   const doc = await get(path);
   assert.doesNotMatch(doc, /chatgpt\.site|noindex/i, path);
+  assert.ok(doc.includes("Request a callback"), path + " callback launcher");
   const title = doc.match(/<title>([^<]+)<\/title>/)?.[1];
   const desc = doc.match(/<meta name="description" content="([^"]+)"/)?.[1];
   assert.ok(title && !titles.has(title), path + " title");

@@ -1,3 +1,4 @@
+import LeadPopup from "@/app/components/LeadPopup";
 import Link from "next/link";
 import { Phone, Mail, MessageCircle, MapPin } from "lucide-react";
 import { BRAND, CONTACT, FOOTER_LINKS } from "@/lib/constants";
@@ -26,6 +27,7 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li><LeadPopup /></li>
             </ul>
           </div>
 
