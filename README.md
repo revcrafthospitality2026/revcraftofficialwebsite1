@@ -1,104 +1,28 @@
 # RevCraft Hospitality
 
-Marketing site for RevCraft Hospitality — a hospitality technology and
-operations company (OTA management, channel management, guest communication
-automation, AI review management).
+Next.js 16 website for independent hotels, resorts and homestays in Coorg, Wayanad and Ooty. Built with the App Router, React 19 and TypeScript.
 
-Built with Next.js 16 (App Router, Turbopack), React 19, TypeScript, and
-Tailwind CSS v4.
+## Local development and verification
 
-## Getting started
+Install the locked dependencies with `npm ci`. Use `npm run dev` for development. Before deployment run `npm run lint` and `npm run build`, then start the production server with `npm run start`.
 
-```bash
-npm install
-npm run dev
-```
-
-Open http://localhost:3000.
-
-## Scripts
-
-| Command         | What it does                          |
-| --------------- | -------------------------------------- |
-| `npm run dev`   | Local development server               |
-| `npm run build` | Production build (also runs type checks) |
-| `npm run start` | Serve the production build             |
-| `npm run lint`  | ESLint                                 |
-
-## Environment variables
-
-None are required to run the site. One optional variable:
-
-| Variable            | Required? | Purpose                                                                 |
-| ------------------- | --------- | ------------------------------------------------------------------------ |
-| `ANTHROPIC_API_KEY` | No        | Upgrades the Arun chat assistant to real Claude-generated answers. Without it, Arun uses the built-in local knowledge engine and still works fully. |
-
-Copy `.env.example` to `.env.local` and fill it in if you want the upgrade.
-The key is only ever read server-side in `app/api/chat/route.ts` and is
-never sent to the browser.
+In a second terminal run `node scripts/check-site.mjs`. The check crawls the sitemap and verifies titles, canonical URLs, descriptions, headings, structured data, internal navigation and assets. Pass an origin as an argument to check a deployment.
 
 ## Project structure
 
-```
-app/
-  layout.tsx            Root layout: fonts, SEO metadata, global chrome
-  page.tsx               Homepage
-  about/  services/  solutions/  clients/  ai-review-management/  contact/
-                          Interior pages (App Router)
-  api/chat/route.ts      Optional server route that proxies to Claude
-  components/            All UI sections (see below)
-  globals.css             Design tokens (Tailwind v4 @theme) + base styles
-lib/
-  constants.ts            Brand copy, contact info, services, clients, process steps
-  knowledge.ts             Arun's knowledge base, local Q&A engine, system prompt
-  weather.ts                Open-Meteo integration + weather-code mapping
-  chatBus.ts                 Tiny event bus so any button can open/ask Arun
-```
+- `app/(marketing)/` contains the homepage, service and destination pages, client work, guide, contact form and sample review editor. The route group keeps existing public paths such as `/about` and `/contact`.
+- `app/solutions/` has its own layout to isolate the Tailwind dashboard, chat and contact dock from the marketing styles. The Solutions & chat link is in the footer.
+- `lib/pages.ts` defines search titles, descriptions, breadcrumbs and service coverage. Add an entry for each new marketing route. The sitemap includes these pages and `/solutions`.
+- `lib/marketing.tsx` defines social sharing metadata and JSON-LD. `lib/site.mjs` defaults to the working Vercel origin. When a custom domain is connected, set `REVCRAFT_PUBLIC_ORIGIN` to its full HTTPS origin and rebuild. Use the same value when running the site check.
+- `lib/constants.ts` contains contact links. The WhatsApp form creates a draft for the owner to review. Messages are sent by the user in WhatsApp.
+- `app/api/chat/route.ts` can use a server-only `ANTHROPIC_API_KEY`. Without a key the assistant uses the local answers in `lib/knowledge.ts`.
+- `public/` includes responsive WebP illustrations and locally served fonts with license files. The resort images and campaign examples are illustrative. Use approved property photos for client-specific photography.
 
-### Components
+## Weather
 
-`Navbar`, `Hero`, `WeatherHero`, `ContactButtons` (floating dock + inline row),
-`ChatAgent` (Arun), `Services`, `OTASection`, `AIReviewSection`,
-`DashboardPreview`, `ReviewWorkflow`, `Clients`, `Process`, `Footer`,
-`PageIntro`.
+The homepage defaults to Wayanad. `/api/weather?place=wayanad`, `?place=coorg` and `?place=ooty` use Kalpetta, Madikeri and Ooty respectively. The displayed temperature is a rounded current-hour estimate. The server caches forecast series for one hour and the widget checks every ten minutes while visible. A failed request shows “Unavailable”. The browser does not request geolocation.
 
-## What's LIVE vs DEMO
-
-**Live / fully functional out of the box:**
-
-- Real-time weather in the hero (Open-Meteo, no key required), with a
-  weather-driven atmosphere effect and a "Weather unavailable" fallback if
-  the request fails.
-- Arun, the floating AI assistant — answers from a fixed local knowledge
-  base (services, OTA/channel management, AI review management, clients,
-  and reference info about Mystery Maze Resort). No external API needed.
-- All contact actions: WhatsApp, Call, Email, and Google Maps location —
-  every button opens a real, working link.
-- Full responsive navigation, all six pages, and the floating contact dock.
-
-**Optional upgrade (needs configuration):**
-
-- Arun can be upgraded to real Claude-generated answers by setting
-  `ANTHROPIC_API_KEY`. It's still grounded only in the same knowledge base
-  (see `buildSystemPrompt` in `lib/knowledge.ts`) and falls back to the
-  local engine automatically if the call fails or the key isn't set.
-
-**Demo / clearly labeled as such:**
-
-- The operations dashboard (`DashboardPreview`) uses sample data and is
-  labeled "Demo dashboard" in the UI.
-- The automated post-stay review flow is labeled "Workflow concept" — it
-  illustrates the process rather than running a live integration.
-- OTA platform names are shown as "platforms commonly managed by
-  hospitality businesses"; no official partnership is claimed.
-
-## Photography
-
-The current build uses generated gradients, SVG linework, and texture in
-place of photography (no image CDN is reachable from the build
-environment this project was created in). Swap in real, licensed property
-photography before launch — the hero, client cards, and interior page
-intros are the highest-impact places to add it.
+The endpoint without a place parameter also accepts the previous server settings `WEATHER_LATITUDE`, `WEATHER_LONGITUDE` and `WEATHER_LOCATION`. Weather data is supplied by [MET Norway](https://api.met.no/weatherapi/locationforecast/2.0/documentation) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The application converts weather symbols to condition labels and rounds temperatures to whole degrees Celsius.
 
 ## Deployment
 
