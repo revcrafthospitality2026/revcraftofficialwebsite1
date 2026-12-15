@@ -9,6 +9,14 @@ export const BRAND = {
     "Smarter operations. Better guest experiences. Stronger hospitality.",
 };
 
+export const OFFICE = {
+  streetAddress: "No. 03, RevCraft Hospitality, Thithimathi",
+  addressLocality: "Gonikoppa, Virajpete Block, Kodagu",
+  addressRegion: "Karnataka",
+  postalCode: "571254",
+};
+const officeAddress = `${OFFICE.streetAddress}, ${OFFICE.addressLocality}, ${OFFICE.addressRegion} ${OFFICE.postalCode}, India`;
+
 export const CONTACT = {
   phoneDisplay: "+91 95915 07528",
   phoneRaw: "9591507528",
@@ -17,8 +25,8 @@ export const CONTACT = {
   whatsappDisplay: "+91 95915 07528",
   email: "revcrafthositality2026@gmail.com",
   emailHref: "mailto:revcrafthositality2026@gmail.com",
-  mapsUrl: "https://maps.app.goo.gl/5SqDYt4Fn4bxyB9j8",
-  locationLabel: "Wayanad, Kerala",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(officeAddress),
+  locationLabel: officeAddress,
 };
 
 export const NAV_LINKS = [

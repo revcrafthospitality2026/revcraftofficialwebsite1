@@ -13,7 +13,7 @@ export default function Page() {
         <span aria-current="page">About</span>
       </nav>
       <section className="wrap intro">
-        <h1>A hotel marketing team based in Wayanad</h1>
+        <h1>Hotel marketing for Coorg, Wayanad and Ooty</h1>
         <p>
           We work with independent hotels, homestays and resorts in Coorg,
           Wayanad and Ooty. Our first guest market is Bengaluru (Bangalore). We

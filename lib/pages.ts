@@ -2,7 +2,7 @@ export const pages = {
   "/about": {
     name: "About RevCraft Hospitality | Hotel Marketing in South India",
     description:
-      "Based in Wayanad, RevCraft connects hotels and resorts in Coorg, Wayanad and Ooty with travellers from Bengaluru, Hyderabad and Chennai.",
+      "RevCraft connects hotels and resorts in Coorg, Wayanad and Ooty with travellers from Bengaluru, Hyderabad and Chennai.",
     breadcrumbs: [
       ["Home", "/"],
       ["About", "/about"],

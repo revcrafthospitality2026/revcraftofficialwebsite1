@@ -162,7 +162,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   <svg>
                     <use href="#pin" />
                   </svg>
-                  Based in Wayanad, Kerala
+                  <span className="office-address">
+                    <strong>Registered office</strong>
+                    {CONTACT.locationLabel}
+                  </span>
                 </a>
               </div>
             </div>

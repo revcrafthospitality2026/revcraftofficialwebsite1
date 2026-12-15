@@ -24,7 +24,7 @@ export default function Page() {
       <div className="wrap audit">
         <AuditForm />
         <div className="contact-info">
-          <div className="eyebrow">Based in Wayanad, Kerala</div>
+          <div className="eyebrow">Contact RevCraft</div>
           <h2>Speak to the team</h2>
           <p>
             Bring a recent example of a missed booking or a rate mismatch. It
@@ -38,6 +38,11 @@ export default function Page() {
           </a>
           <a className="text-link" href={CONTACT.emailHref}>
             Email the team
+          </a>
+          <h3>Registered office</h3>
+          <address className="office-address">{CONTACT.locationLabel}</address>
+          <a className="text-link" href={CONTACT.mapsUrl} target="_blank" rel="noopener">
+            Search on Google Maps
           </a>
           <h3>What the audit covers</h3>
           <ul>

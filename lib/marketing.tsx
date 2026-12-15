@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT } from "./constants";
+import { CONTACT, OFFICE } from "./constants";
 import { pages } from "./pages";
 
 import { SITE_URL } from "./site.mjs";
@@ -64,8 +64,7 @@ export function StructuredData({ path }: { path: Path }) {
       areaServed,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Wayanad",
-        addressRegion: "Kerala",
+        ...OFFICE,
         addressCountry: "IN",
       },
     },

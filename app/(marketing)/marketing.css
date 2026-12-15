@@ -134,7 +134,11 @@ textarea { margin-top: .5rem; appearance: none; width: 100%; resize: vertical; m
 .footer-links { gap: 2rem; flex-wrap: wrap; }
 .footer-links > *, .call { gap: .55rem; }
 .footer-links > *:hover { color: var(--gold); }
-.footer-links svg { color: var(--gold); }
+.footer-links svg { color: var(--gold); flex-shrink: 0; }
+.office-address { max-width: 36ch; font-style: normal; line-height: 1.6; }
+.footer-links .office-address { font-size: .88rem; }
+.office-address strong { display: block; color: var(--gold); }
+.contact-info .office-address { margin-top: .65rem; color: var(--muted); }
 dialog { position: fixed; border: none; width: min(95%, 500px); max-height: 92dvh; }
 dialog::backdrop { background: #041e19ac; backdrop-filter: blur(4px); }
 .close { position: absolute; right: 1rem; top: 1rem; font-size: 1.8rem; width: 40px; line-height: 40px; }
