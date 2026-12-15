@@ -1,5 +1,6 @@
 import { metadataFor, StructuredData } from "@/lib/marketing";
 import Link from "next/link";
+import { MarketingOffers } from "@/app/(marketing)/services/MarketingOffers";
 import { CONTACT } from "@/lib/constants";
 import { CampaignPlanner } from "@/app/(marketing)/CampaignPlanner";
 import { LiveWeather } from "@/app/(marketing)/LiveWeather";
@@ -138,6 +139,19 @@ export default function Page() {
           </div>
         </div>
       </section>
+      <section className="section services catalogue">
+        <div className="wrap">
+          <div className="section-heading">
+            <h2>More ways to reach guests</h2>
+            <Link className="text-link" href="/services">
+              All services
+            </Link>
+          </div>
+          <div className="offer-grid">
+            <MarketingOffers />
+          </div>
+        </div>
+      </section>
       <CampaignPlanner />
       <section className="clients section" id="clients">
         <div className="wrap">
@@ -214,9 +228,9 @@ export default function Page() {
               </summary>
               <p>
                 Yes. We manage listings on MakeMyTrip, Booking.com, Goibibo,
-                Agoda, Expedia and other online travel agencies (OTAs). We
-                also keep room rates and availability up to date across
-                your booking sites.
+                Agoda, Expedia and other online travel agencies (OTAs). We also
+                keep room rates and availability up to date across your booking
+                sites.
               </p>
             </details>
             <details>

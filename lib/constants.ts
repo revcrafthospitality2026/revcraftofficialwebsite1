@@ -46,7 +46,26 @@ export type Service = {
   description: string;
 };
 
+export const HOTEL_MARKETING = [
+  {
+    "id": "influencer-marketing",
+    "title": "Influencer Marketing",
+    "description": "Work with travel creators who reach your ideal guests. Track enquiries from each visit."
+  },
+  {
+    "id": "trade-show-visits",
+    "title": "Trade Show Visits",
+    "description": "Meet travel agents and tour operators, present your property and follow up on group enquiries."
+  },
+  {
+    "id": "performance-marketing",
+    "title": "Performance Marketing",
+    "description": "See which ads bring confirmed bookings and where to spend your next rupee."
+  }
+] as const;
+
 export const SERVICES: Service[] = [
+  ...HOTEL_MARKETING,
   {
     id: "ota-management",
     title: "OTA management",

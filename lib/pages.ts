@@ -1,4 +1,38 @@
 export const pages = {
+  "/services/influencer-marketing": {
+    name: "Influencer Marketing for Hotels | RevCraft",
+    description:
+      "Plan hotel influencer campaigns in Coorg, Wayanad and Ooty. Match travel creators to your guests, agree on content and track enquiries and stays.",
+    service: "Influencer Marketing",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["Influencer Marketing", "/services/influencer-marketing"],
+    ],
+  },
+  "/services/trade-show-visits": {
+    name: "Trade Show Visits for Hotels | RevCraft",
+    description:
+      "Plan hotel trade show visits with RevCraft. Prepare rates, meet travel agents and tour operators, and follow up on group enquiries for your property.",
+    service: "Trade Show Visits",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["Trade Show Visits", "/services/trade-show-visits"],
+    ],
+  },
+  "/services/performance-marketing": {
+    name: "Performance Marketing for Hotels | RevCraft",
+    description:
+      "Compare hotel ad spend with confirmed bookings. Track calls, WhatsApp enquiries and room revenue from Google and Meta campaigns by guest city.",
+    service: "Performance Marketing",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["Performance Marketing", "/services/performance-marketing"],
+    ],
+  },
+
   "/about": {
     name: "About RevCraft Hospitality | Hotel Marketing in South India",
     description:
@@ -144,7 +178,7 @@ export const pages = {
   "/services": {
     name: "Hotel Advertising & Booking Services | RevCraft Hospitality",
     description:
-      "Compare RevCraft’s hotel marketing services, from paid search and social campaigns to channel manager support, OTA listings, hotel websites and local SEO.",
+      "Explore hotel influencer marketing, trade show visits, performance marketing, Google and Meta Ads, OTA management, channel management and SEO.",
     breadcrumbs: [
       ["Home", "/"],
       ["Services", "/services"],

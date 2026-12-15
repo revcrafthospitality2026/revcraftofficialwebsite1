@@ -1,5 +1,6 @@
 import { metadataFor, StructuredData } from "@/lib/marketing";
 import Link from "next/link";
+import { MarketingOffers } from "@/app/(marketing)/services/MarketingOffers";
 import { WhatsApp } from "@/app/(marketing)/Enquiries";
 const path = "/services";
 export const metadata = metadataFor(path);
@@ -24,6 +25,7 @@ export default function Page() {
         <div className="wrap">
           <h2>Find the right service</h2>
           <div className="offer-grid">
+            <MarketingOffers />
             <Link className="offer" href="/services/google-ads-for-hotels">
               <svg aria-hidden="true">
                 <use href="#search" />

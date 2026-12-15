@@ -13,6 +13,9 @@ export type Topic = {
 const listServices = SERVICES.map((s) => s.title).join(", ");
 
 const topics: Topic[] = [
+  { id: "influencer-marketing", keywords: ["influencer", "creator visit", "creator marketing"], answer: "Work with travel creators who reach your ideal guests. Track enquiries from each visit. Which guests would you like to reach? Share your property location, preferred stay dates and the experience you want to feature." },
+  { id: "trade-show-visits", keywords: ["trade show", "trade fair", "travel expo", "trade exhibition"], answer: "Meet travel agents and tour operators, present your property and follow up on group enquiries. Share the event you have in mind, your room count and the types of groups you can host." },
+  { id: "performance-marketing", keywords: ["performance marketing", "performance ads", "cost per booking", "return on ad spend"], answer: "See which ads bring confirmed bookings and where to spend your next rupee. Share your target dates, current advertising budget and how your team records bookings." },
   {
     id: "services-overview",
     keywords: ["service", "services", "what do you do", "what does revcraft", "offer"],
