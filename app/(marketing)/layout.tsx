@@ -2,7 +2,7 @@ import FooterCredits from "@/app/components/FooterCredits";
 import LeadPopup from "@/app/components/LeadPopup";
 import type { Viewport } from "next";
 import Link from "next/link";
-import { CONTACT } from "@/lib/constants";
+import { CONTACT, OFFICE } from "@/lib/constants";
 import { Header } from "./Header";
 import { Enquiries, WhatsApp } from "./Enquiries";
 import "./marketing.css";
@@ -100,6 +100,50 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Enquiries>
           <main id="main">{children}</main>
           <footer>
+            <div className="wrap footer-inner">
+              <div className="footer-brand">
+                <Link className="brand" href="/">
+                  <svg aria-hidden="true">
+                    <use href="#logo" />
+                  </svg>
+                  <span>
+                    RevCraft<small>Hospitality</small>
+                  </span>
+                </Link>
+                <LeadPopup />
+              </div>
+              <div className="footer-contact">
+                <h2>Get in touch</h2>
+                <a href={CONTACT.phoneTel}>
+                  <svg aria-hidden="true">
+                    <use href="#phone" />
+                  </svg>
+                  {CONTACT.phoneDisplay}
+                </a>
+                <WhatsApp>
+                  <svg aria-hidden="true">
+                    <use href="#whatsapp" />
+                  </svg>
+                  Chat on WhatsApp
+                </WhatsApp>
+              </div>
+              <div className="footer-office">
+                <h2>Registered office</h2>
+                <address>
+                  {OFFICE.streetAddress}
+                  <br />
+                  {OFFICE.addressLocality}
+                  <br />
+                  {OFFICE.addressRegion} {OFFICE.postalCode}, India
+                </address>
+                <a href={CONTACT.mapsUrl} target="_blank" rel="noopener">
+                  <svg aria-hidden="true">
+                    <use href="#pin" />
+                  </svg>
+                  Open in Google Maps
+                </a>
+              </div>
+            </div>
             <div className="wrap foot-nav">
               <div>
                 <h2>Hotel marketing</h2>
@@ -130,43 +174,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <Link href="/solutions">Solutions &amp; chat</Link>
                 <Link href="/ai-review-management">AI review demo</Link>
                 <Link href="/contact">Contact us</Link>
-                <LeadPopup />
                 <Link href="/guides/wayanad-resort-marketing">
                   Wayanad marketing guide
                 </Link>
-              </div>
-            </div>
-            <div className="wrap footer-inner">
-              <Link className="brand" href="/">
-                <svg aria-hidden="true">
-                  <use href="#logo" />
-                </svg>
-                <span>
-                  RevCraft<small>Hospitality</small>
-                </span>
-              </Link>
-              <div className="footer-links">
-                <a href={CONTACT.phoneTel}>
-                  <svg>
-                    <use href="#phone" />
-                  </svg>
-                  {CONTACT.phoneDisplay}
-                </a>
-                <WhatsApp>
-                  <svg>
-                    <use href="#whatsapp" />
-                  </svg>
-                  WhatsApp
-                </WhatsApp>
-                <a href={CONTACT.mapsUrl} target="_blank" rel="noopener">
-                  <svg>
-                    <use href="#pin" />
-                  </svg>
-                  <span className="office-address">
-                    <strong>Registered office</strong>
-                    {CONTACT.locationLabel}
-                  </span>
-                </a>
               </div>
             </div>
             <div className="wrap">
