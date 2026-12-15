@@ -28,7 +28,11 @@ export function HotelService({
         <span aria-current="page">{title}</span>
       </nav>
       <section className="wrap intro">
-        <h1>{title} for hotels and resorts</h1>
+        <h1>
+          {path === "/services/resort-activity-videos"
+            ? "On-site filming for resort activities"
+            : title + " for hotels and resorts"}
+        </h1>
         <p>{intro}</p>
       </section>
       <div className="wrap detail">

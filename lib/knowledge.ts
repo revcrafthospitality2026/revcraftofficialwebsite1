@@ -10,9 +10,24 @@ export type Topic = {
   answer: string;
 };
 
-const overview = "We manage booking sites, rates and availability, build hotel websites and run ads to attract direct bookings. We also help with influencers, trade show visits and guest reviews.";
+const overview = "We manage booking sites, rates and availability, build hotel websites and run ads to attract direct bookings. We also help with influencers, trade show visits, video production and guest reviews.";
 
 const topics: Topic[] = [
+  {
+    id: "ai-generated-videos",
+    keywords: ["ai video", "ai-generated", "ai generated", "ai content", "photo to video"],
+    answer: "We use your approved photos and offers to create short AI-generated videos with motion, voiceovers and captions. We check that rooms, facilities and activities match your property.",
+  },
+  {
+    id: "resort-activity-videos",
+    keywords: ["on-site video", "on site video", "resort activity", "resort activities", "in-house activities", "inhouse activities", "video shoot", "filming", "normal video"],
+    answer: "We film real activities at your resort, such as plantation walks, cooking sessions or campfires. We can also edit footage captured by your team into short reels and ads.",
+  },
+  {
+    id: "video-production",
+    keywords: ["video", "reels", "content creation", "videography"],
+    answer: "We create AI-generated videos from approved property photos and also film real activities at your resort. Both can be edited for Instagram Reels, YouTube Shorts and ads. Which style would you like?",
+  },
   {
     id: "pricing",
     keywords: ["price","pricing","how much","charges","fees","cost","quote","packages","budget"],
@@ -212,6 +227,7 @@ Phone/WhatsApp: ${CONTACT.phoneDisplay} · Email: ${CONTACT.email}`;
 export const QUICK_ACTIONS = [
   { label: "Services", query: "What services do you offer?" },
   { label: "OTA management", query: "How do you manage OTAs?" },
+  { label: "Videos", query: "What videos can you create?" },
   { label: "Pricing", query: "How much does it cost?" },
   { label: "Destinations", query: "Which destinations do you cover?" },
   { label: "Guest cities", query: "Which guest cities can I target?" },

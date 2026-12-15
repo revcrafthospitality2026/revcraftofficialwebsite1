@@ -1,6 +1,6 @@
 import { metadataFor, StructuredData } from "@/lib/marketing";
 import Link from "next/link";
-import { MarketingOffers } from "@/app/(marketing)/services/MarketingOffers";
+import { MarketingOffers, VideoOffers } from "@/app/(marketing)/services/MarketingOffers";
 import { CONTACT } from "@/lib/constants";
 import { CampaignPlanner } from "@/app/(marketing)/CampaignPlanner";
 import { LiveWeather } from "@/app/(marketing)/LiveWeather";
@@ -150,6 +150,7 @@ export default function Page() {
           <div className="offer-grid">
             <MarketingOffers />
           </div>
+          <VideoOffers />
         </div>
       </section>
       <CampaignPlanner />

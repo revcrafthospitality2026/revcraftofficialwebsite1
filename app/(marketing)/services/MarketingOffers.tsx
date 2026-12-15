@@ -1,15 +1,25 @@
 import Link from "next/link";
-import { Camera, Handshake, ChartNoAxesCombined } from "lucide-react";
+import {
+  Camera,
+  Clapperboard,
+  WandSparkles,
+  Handshake,
+  ChartNoAxesCombined,
+} from "lucide-react";
 import { HOTEL_MARKETING } from "@/lib/constants";
 
 const icons = {
+  "ai-generated-videos": WandSparkles,
+  "resort-activity-videos": Clapperboard,
   "influencer-marketing": Camera,
   "trade-show-visits": Handshake,
   "performance-marketing": ChartNoAxesCombined,
 };
 
-export function MarketingOffers() {
-  return HOTEL_MARKETING.map(({ id, title, description }) => {
+export function MarketingOffers({ video = false }: { video?: boolean }) {
+  return HOTEL_MARKETING.filter(
+    ({ id }) => id.endsWith("-videos") === video,
+  ).map(({ id, title, description }) => {
     const Icon = icons[id];
     return (
       <Link key={id} className="offer" href={`/services/${id}`}>
@@ -19,4 +29,15 @@ export function MarketingOffers() {
       </Link>
     );
   });
+}
+
+export function VideoOffers() {
+  return (
+    <section className="video-offers" aria-labelledby="video-heading">
+      <h2 id="video-heading">Video production for hotels and resorts</h2>
+      <div className="offer-grid">
+        <MarketingOffers video />
+      </div>
+    </section>
+  );
 }

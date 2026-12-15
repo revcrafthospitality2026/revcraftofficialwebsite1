@@ -1,4 +1,27 @@
 export const pages = {
+  "/services/ai-generated-videos": {
+    name: "AI-Generated Videos for Hotels | RevCraft",
+    description:
+      "Create AI-generated videos for your hotel or resort using approved property photos, seasonal offers, voiceovers and captions for social media and ads.",
+    service: "AI-Generated Videos",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["AI-Generated Videos", "/services/ai-generated-videos"],
+    ],
+  },
+  "/services/resort-activity-videos": {
+    name: "Resort Activity Videos & On-Site Filming | RevCraft",
+    description:
+      "Show your resort’s in-house activities with on-site filming and short videos for Instagram Reels, YouTube Shorts and hotel ads in Coorg, Wayanad and Ooty.",
+    service: "On-Site Resort Videos",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["On-Site Resort Videos", "/services/resort-activity-videos"],
+    ],
+  },
+
   "/privacy-policy": {
     name: "Privacy Policy | RevCraft Hospitality",
     description:

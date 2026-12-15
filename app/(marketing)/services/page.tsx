@@ -1,6 +1,6 @@
 import { metadataFor, StructuredData } from "@/lib/marketing";
 import Link from "next/link";
-import { MarketingOffers } from "@/app/(marketing)/services/MarketingOffers";
+import { MarketingOffers, VideoOffers } from "@/app/(marketing)/services/MarketingOffers";
 import { WhatsApp } from "@/app/(marketing)/Enquiries";
 const path = "/services";
 export const metadata = metadataFor(path);
@@ -85,6 +85,7 @@ export default function Page() {
               </p>
             </Link>
           </div>
+          <VideoOffers />
         </div>
       </section>
       <section className="section">

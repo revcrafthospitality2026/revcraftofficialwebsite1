@@ -61,7 +61,17 @@ export const HOTEL_MARKETING = [
     "id": "performance-marketing",
     "title": "Performance Marketing",
     "description": "See which ads bring confirmed bookings and where to spend your next rupee."
-  }
+  },
+  {
+    id: "ai-generated-videos",
+    title: "AI-Generated Videos",
+    description: "Turn your property photos and seasonal offers into short videos with AI-generated motion, narration and captions.",
+  },
+  {
+    id: "resort-activity-videos",
+    title: "On-Site Resort Videos",
+    description: "We film your in-house activities, from guided walks to cooking sessions, and edit the footage into reels and ads.",
+  },
 ] as const;
 
 export const SERVICES: Service[] = [
