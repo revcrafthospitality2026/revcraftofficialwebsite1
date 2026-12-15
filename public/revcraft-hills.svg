@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 96" preserveAspectRatio="none" fill="none" stroke="#edc480" stroke-width=".85">
+  <defs>
+    <path id="ridge" d="M-10 12Q52 17 108 40T235 54C321 38 346 35 405 50S538 82 636 61S774 25 850 43S997 81 1080 56S1182 31 1244 45S1365 31 1450 6"/>
+    <path id="valley" d="M-12 60C80 70 121 24 207 34S368 85 465 66S580 52 673 71S826 54 915 47S1090 86 1160 70S1296 15 1363 40L1450 69"/>
+  </defs>
+  <g stroke-opacity=".26">
+    <use href="#ridge"/><use href="#ridge" y="5"/><use href="#ridge" y="10"/>
+    <use href="#ridge" y="15"/><use href="#ridge" y="20"/><use href="#ridge" y="25"/>
+    <use href="#ridge" y="30"/><use href="#ridge" y="35"/><use href="#ridge" y="40"/>
+  </g>
+  <g stroke-opacity=".15">
+    <use href="#valley"/><use href="#valley" y="5"/><use href="#valley" y="10"/>
+    <use href="#valley" y="15"/><use href="#valley" y="20"/><use href="#valley" y="25"/>
+    <use href="#valley" y="30"/><use href="#valley" y="35"/><use href="#valley" y="40"/>
+  </g>
+</svg>

@@ -100,51 +100,53 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Enquiries>
           <main id="main">{children}</main>
           <footer>
-            <div className="wrap footer-inner">
-              <div className="footer-brand">
-                <Link className="brand" href="/">
-                  <svg aria-hidden="true">
-                    <use href="#logo" />
-                  </svg>
-                  <span>
-                    RevCraft<small>Hospitality</small>
-                  </span>
-                </Link>
-                <LeadPopup />
-              </div>
-              <div className="footer-contact">
-                <h2>Get in touch</h2>
-                <a href={CONTACT.phoneTel}>
-                  <svg aria-hidden="true">
-                    <use href="#phone" />
-                  </svg>
-                  {CONTACT.phoneDisplay}
-                </a>
-                <WhatsApp>
-                  <svg aria-hidden="true">
-                    <use href="#whatsapp" />
-                  </svg>
-                  Chat on WhatsApp
-                </WhatsApp>
-              </div>
-              <div className="footer-office">
-                <h2>Registered office</h2>
-                <address>
-                  {OFFICE.streetAddress}
-                  <br />
-                  {OFFICE.addressLocality}
-                  <br />
-                  {OFFICE.addressRegion} {OFFICE.postalCode}, India
-                </address>
-                <a href={CONTACT.mapsUrl} target="_blank" rel="noopener">
-                  <svg aria-hidden="true">
-                    <use href="#pin" />
-                  </svg>
-                  Open in Google Maps
-                </a>
+            <div className="footer-landscape">
+              <div className="wrap footer-inner">
+                <div className="footer-brand">
+                  <Link className="brand" href="/">
+                    <svg aria-hidden="true">
+                      <use href="#logo" />
+                    </svg>
+                    <span>
+                      RevCraft<small>Hospitality</small>
+                    </span>
+                  </Link>
+                  <LeadPopup />
+                </div>
+                <div className="footer-contact">
+                  <h2>Get in touch</h2>
+                  <a href={CONTACT.phoneTel}>
+                    <svg aria-hidden="true">
+                      <use href="#phone" />
+                    </svg>
+                    {CONTACT.phoneDisplay}
+                  </a>
+                  <WhatsApp>
+                    <svg aria-hidden="true">
+                      <use href="#whatsapp" />
+                    </svg>
+                    Chat on WhatsApp
+                  </WhatsApp>
+                </div>
+                <div className="footer-office">
+                  <h2>Registered office</h2>
+                  <address>
+                    {OFFICE.streetAddress}
+                    <br />
+                    {OFFICE.addressLocality}
+                    <br />
+                    {OFFICE.addressRegion} {OFFICE.postalCode}, India
+                  </address>
+                  <a href={CONTACT.mapsUrl} target="_blank" rel="noopener">
+                    <svg aria-hidden="true">
+                      <use href="#pin" />
+                    </svg>
+                    Open in Google Maps
+                  </a>
+                </div>
               </div>
             </div>
-            <div className="wrap foot-nav">
+            <nav aria-label="Footer" className="wrap foot-nav">
               <div>
                 <h2>Hotel marketing</h2>
                 <Link href="/services/google-ads-for-hotels">Google Ads</Link>
@@ -178,7 +180,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   Wayanad marketing guide
                 </Link>
               </div>
-            </div>
+            </nav>
             <div className="wrap">
               <FooterCredits />
             </div>
