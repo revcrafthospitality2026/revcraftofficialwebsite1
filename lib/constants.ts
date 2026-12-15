@@ -4,6 +4,7 @@
 export const BRAND = {
   name: "RevCraft Hospitality",
   shortName: "RevCraft",
+  founder: { name: "Arunkumar V S", jobTitle: "Founder & CEO" },
   tagline: "Technology that moves hospitality forward.",
   supportingMessage:
     "Smarter operations. Better guest experiences. Stronger hospitality.",

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Founder } from "@/app/(marketing)/Founder";
 import { StructuredData } from "@/lib/marketing";
 import { CONTACT } from "@/lib/constants";
 
@@ -30,6 +31,7 @@ export default function LegalPage({
         <article className="reading legal-copy">
           {children}
           <h2>Contact RevCraft Hospitality</h2>
+          <Founder />
           <p>{CONTACT.locationLabel}</p>
           <p>
             <a href={CONTACT.emailHref} style={{ overflowWrap: "anywhere" }}>

@@ -1,5 +1,6 @@
 import { metadataFor, StructuredData } from "@/lib/marketing";
 import Link from "next/link";
+import { Founder } from "@/app/(marketing)/Founder";
 import { CONTACT } from "@/lib/constants";
 import { AuditForm } from "@/app/(marketing)/contact/AuditForm";
 const path = "/contact";
@@ -26,6 +27,7 @@ export default function Page() {
         <div className="contact-info">
           <div className="eyebrow">Contact RevCraft</div>
           <h2>Speak to the team</h2>
+          <Founder />
           <p>
             Bring a recent example of a missed booking or a rate mismatch. It
             gives us a place to start.

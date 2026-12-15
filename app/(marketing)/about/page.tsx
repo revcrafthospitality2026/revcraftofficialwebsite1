@@ -1,5 +1,6 @@
 import { metadataFor, StructuredData } from "@/lib/marketing";
 import Link from "next/link";
+import { Founder } from "@/app/(marketing)/Founder";
 import { WhatsApp } from "@/app/(marketing)/Enquiries";
 const path = "/about";
 export const metadata = metadataFor(path);
@@ -19,6 +20,7 @@ export default function Page() {
           Wayanad and Ooty. Our first guest market is Bengaluru (Bangalore). We
           also plan separate campaigns for Hyderabad and Chennai.
         </p>
+        <Founder />
       </section>
       <section className="section services">
         <div className="wrap">

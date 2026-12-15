@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT, OFFICE } from "./constants";
+import { BRAND, CONTACT, OFFICE } from "./constants";
 import { pages } from "./pages";
 
 import { SITE_URL } from "./site.mjs";
@@ -60,6 +60,7 @@ export function StructuredData({ path }: { path: Path }) {
       ...agency,
       name: "RevCraft Hospitality",
       url: absolute("/"),
+      founder: { "@type": "Person", ...BRAND.founder },
       telephone: CONTACT.phoneTel.slice(4),
       areaServed,
       address: {

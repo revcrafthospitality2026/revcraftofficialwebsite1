@@ -14,6 +14,11 @@ const overview = "We manage booking sites, rates and availability, build hotel w
 
 const topics: Topic[] = [
   {
+    id: "leadership",
+    keywords: ["founder", "founded", "ceo", "chief executive", "arunkumar", "arun kumar", "who runs revcraft", "who leads revcraft", "who started revcraft"],
+    answer: `${BRAND.founder.name} is the ${BRAND.founder.jobTitle} of ${BRAND.name}. I’m Arun, the website’s virtual assistant.`,
+  },
+  {
     id: "ai-generated-videos",
     keywords: ["ai video", "ai-generated", "ai generated", "ai content", "photo to video"],
     answer: "We use your approved photos and offers to create short AI-generated videos with motion, voiceovers and captions. We check that rooms, facilities and activities match your property.",
@@ -173,11 +178,12 @@ export function findAnswer(rawQuery: string): string {
     return GREETING;
   }
 
+
   let best: { topic: Topic; score: number } | null = null;
   for (const topic of topics) {
     for (const kw of topic.keywords) {
       if (kw === "ota" ? /\bota\b/.test(query) : query.includes(kw)) {
-        const score = kw.length;
+        const score = topic.id === "leadership" ? 100 : kw.length;
         if (!best || score > best.score) {
           best = { topic, score };
         }
@@ -201,6 +207,9 @@ export function buildSystemPrompt(): string {
   return `You are Arun, the hospitality AI assistant for ${BRAND.name} (${BRAND.tagline}). You speak as a knowledgeable, concise hospitality concierge and RevCraft consultant.
 
 Answer ONLY using the facts below. Never invent details, prices, integrations, or partnerships that are not stated here. If something is not covered, say: "I don't have that information yet. I can connect you with the RevCraft team." Keep answers short (2-4 sentences) unless the person asks for more detail.
+
+## Leadership
+${BRAND.founder.name} is the ${BRAND.founder.jobTitle} of RevCraft Hospitality. You are the virtual assistant, not the founder.
 
 ## RevCraft services
 ${services}
