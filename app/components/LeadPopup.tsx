@@ -61,7 +61,7 @@ function Callback({ hasDock }: { hasDock: boolean }) {
         document.hidden ||
         !document.getSelection()?.isCollapsed ||
         document.querySelector(
-          'dialog[open], [aria-expanded="true"], [role="dialog"][aria-modal="true"]:not(.pointer-events-none)',
+          'dialog[open], [data-autoscroll="on"], [aria-expanded="true"], [role="dialog"][aria-modal="true"]:not(.pointer-events-none)',
         ) ||
         document.activeElement?.matches(
           "input,textarea,select,button,[contenteditable=true]",

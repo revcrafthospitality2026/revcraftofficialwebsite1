@@ -1,3 +1,4 @@
+import ScrollDiamond from "@/app/components/ScrollDiamond";
 import type { Metadata, Viewport } from "next";
 import "@fontsource/fraunces/500.css";
 import "@fontsource/fraunces/600.css";
@@ -39,6 +40,7 @@ export default function RootLayout({
         <Navbar />
         <main>{children}</main>
         <Footer />
+        <ScrollDiamond />
         <ChatAgent />
         <ContactDock />
       </body>

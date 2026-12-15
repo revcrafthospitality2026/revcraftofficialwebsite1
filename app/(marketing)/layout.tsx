@@ -1,3 +1,4 @@
+import ScrollDiamond from "@/app/components/ScrollDiamond";
 import ChatAgent from "@/app/components/ChatAgent";
 import FooterCredits from "@/app/components/FooterCredits";
 import LeadPopup from "@/app/components/LeadPopup";
@@ -187,6 +188,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </footer>
         </Enquiries>
+        <ScrollDiamond />
         <ChatAgent />
       </body>
     </html>
