@@ -1,3 +1,4 @@
+import FooterCredits from "@/app/components/FooterCredits";
 import LeadPopup from "@/app/components/LeadPopup";
 import Link from "next/link";
 import { Phone, Mail, MessageCircle, MapPin } from "lucide-react";
@@ -58,9 +59,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 pt-6 border-t border-line-dark flex flex-col sm:flex-row justify-between gap-3 text-xs text-ivory/40">
-          <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
-          <p>{BRAND.tagline}</p>
+        <div className="mt-16">
+          <FooterCredits />
         </div>
       </div>
     </footer>

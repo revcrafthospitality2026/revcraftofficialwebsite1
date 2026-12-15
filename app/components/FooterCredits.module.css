@@ -1,0 +1,25 @@
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+  padding-block: 1.25rem;
+  color: #dde3da;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.credits strong {
+  color: #edc480;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .credits {
+    flex-direction: column;
+    text-align: center;
+    text-wrap: balance;
+  }
+}

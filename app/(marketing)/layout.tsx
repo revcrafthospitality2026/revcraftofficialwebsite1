@@ -1,3 +1,4 @@
+import FooterCredits from "@/app/components/FooterCredits";
 import LeadPopup from "@/app/components/LeadPopup";
 import type { Viewport } from "next";
 import Link from "next/link";
@@ -176,6 +177,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </a>{" "}
               · Temperatures rounded to °C
             </p>
+            <div className="wrap">
+              <FooterCredits />
+            </div>
           </footer>
         </Enquiries>
       </body>
