@@ -166,17 +166,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 </a>
               </div>
             </div>
-            <p className="wrap credit">
-              Weather estimates from{" "}
-              <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation">
-                MET Norway
-              </a>{" "}
-              ·{" "}
-              <a href="https://creativecommons.org/licenses/by/4.0/">
-                CC BY 4.0
-              </a>{" "}
-              · Temperatures rounded to °C
-            </p>
             <div className="wrap">
               <FooterCredits />
             </div>

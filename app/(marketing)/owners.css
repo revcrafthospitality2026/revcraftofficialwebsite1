@@ -112,7 +112,7 @@
   inset: calc(var(--nav) + 1.1rem) 0 auto auto;
   display: flex;
   align-items: center;
-  padding: 0 .9rem 0 .85rem;
+  padding: 0 .3rem 0 .85rem;
   min-height: 44px;
   border: 1px solid #fffcf55c;
   background: rgb(8 33 27 / 82%);
@@ -138,8 +138,18 @@
 .weather-status svg {color:var(--gold);width:1.35em;height:1.35em;}
 .weather-status strong {font-weight:700;white-space:nowrap;}
 .weather-detail {font-size:.8rem;color:#faf4e6;}
-.credit {color:#dde3da;font-size:.77rem;padding-bottom:1.5rem;}
-.credit a {text-decoration:underline;text-underline-offset:.18rem;}
+.weather-info button {
+  display:grid; place-items:center; width:36px; height:38px;
+  border:0; background:transparent; color:inherit; cursor:pointer;
+}
+.weather-info svg {width:16px;height:16px;}
+.weather-source {
+  position:absolute; top:calc(100% + .5rem); right:0; z-index:3;
+  width:min(260px,82vw); padding:.85rem 1rem;
+  background:#0f2b23; color:#fffdf7; border-radius:12px;
+  font-size:.82rem; line-height:1.6;
+}
+.weather-source a {color:var(--gold);text-decoration:underline;text-underline-offset:.18rem;}
 @media(max-width:970px) {
  .weather-detail {display:none;}
 }

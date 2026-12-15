@@ -8,6 +8,7 @@ import {
   CloudMoon,
   CloudRain,
   CloudSun,
+  Info,
   Moon,
   Snowflake,
   Sun,
@@ -107,6 +108,7 @@ function Reading({ place }: { place: string }) {
   );
 }
 export function LiveWeather() {
+  const [showSource, setShowSource] = useState(false);
   const [place, setPlace] = useState("Wayanad");
   return (
     <aside className="live-weather" aria-label="Local weather">
@@ -125,6 +127,41 @@ export function LiveWeather() {
       <span role="status">
         <Reading key={place} place={place} />
       </span>
+      <div
+        className="weather-info"
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setShowSource(false);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && showSource) {
+            setShowSource(false);
+            e.currentTarget.querySelector("button")?.focus();
+          }
+        }}
+      >
+        <button
+          type="button"
+          aria-label="Weather data source"
+          aria-expanded={showSource}
+          onClick={(e) => {
+            e.currentTarget.focus();
+            setShowSource((open) => !open);
+          }}
+        >
+          <Info aria-hidden="true" />
+        </button>
+        {showSource && (
+          <div className="weather-source">
+            Weather estimates from{" "}
+            <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation">
+              MET Norway
+            </a>{" "}
+            ·{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{" "}
+            · Temperatures rounded to °C
+          </div>
+        )}
+      </div>
     </aside>
   );
 }
