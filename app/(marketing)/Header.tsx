@@ -7,6 +7,8 @@ import { CONTACT } from "@/lib/constants";
 
 const homepage = [
   ["/services", "Services"],
+  ["/property-operations-partnership", "Property partnership"],
+  ["/pricing", "Pricing"],
   ["/destinations", "Locations"],
   ["/clients", "Our clients"],
   ["/about", "About us"],
@@ -15,9 +17,11 @@ const homepage = [
 const inside = [
   ["/", "Home"],
   ["/services", "Services"],
+  ["/property-operations-partnership", "Partnership"],
+  ["/pricing", "Pricing"],
   ["/destinations", "Destinations"],
   ["/clients", "Clients"],
-  ["/guides/wayanad-resort-marketing", "Insights"],
+  ["/insights", "Insights"],
   ["/about", "About"],
 ];
 
