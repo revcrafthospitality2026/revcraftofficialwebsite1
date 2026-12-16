@@ -248,4 +248,30 @@ export const pages = {
       ["OTA management", "/services/ota-management"],
     ],
   },
+
+  "/property-operations-partnership": {
+    name: "Property Operations & Revenue-Share Partnership | RevCraft",
+    description: "A tailored property operations and marketing partnership for selected hospitality properties in Coorg, Wayanad and Ooty.",
+    breadcrumbs: [["Home", "/"], ["Property Partnership", "/property-operations-partnership"]],
+  },
+  "/pricing": {
+    name: "Hospitality Marketing & Management Pricing | RevCraft",
+    description: "Indicative monthly service packages for hotels, resorts, villas and homestays.",
+    breadcrumbs: [["Home", "/"], ["Pricing", "/pricing"]],
+  },
+  "/industries": {
+    name: "Hospitality Businesses We Serve | RevCraft",
+    description: "Support for luxury resorts, boutique hotels, homestays, villas, nature resorts and independent hotels.",
+    breadcrumbs: [["Home", "/"], ["Industries", "/industries"]],
+  },
+  "/portfolio": {
+    name: "Hospitality Portfolio & Creative Work | RevCraft",
+    description: "Illustrative examples of hospitality branding, creative production, websites and campaign planning.",
+    breadcrumbs: [["Home", "/"], ["Portfolio", "/portfolio"]],
+  },
+  "/insights": {
+    name: "Hospitality Insights & Hotel Marketing Guides | RevCraft",
+    description: "Practical guidance on hotel marketing, OTA management, revenue strategy, resort branding and operations.",
+    breadcrumbs: [["Home", "/"], ["Insights", "/insights"]],
+  },
 } as const;
