@@ -103,7 +103,7 @@ function Reading({ place }: { place: string }) {
     >
       <WeatherIcon {...data} />
       <strong>{data.temperature}°C</strong>
-      <span className="weather-detail">{data.label}</span>
+      <span className="weather-detail">{data.label} · {data.humidity}% humidity · {data.wind} km/h wind</span>
     </span>
   );
 }
@@ -125,7 +125,7 @@ export function LiveWeather() {
         <ChevronDown aria-hidden="true" />
       </label>
       <span role="status">
-        <Reading key={place} place={place} />
+        <Reading key={place + refreshKey} place={place} />
       </span>
       <div
         className="weather-info"
