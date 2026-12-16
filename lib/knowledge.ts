@@ -10,7 +10,7 @@ export type Topic = {
   answer: string;
 };
 
-const overview = "We manage booking sites, rates and availability, build hotel websites and run ads to attract direct bookings. We also help with influencers, trade show visits, video production and guest reviews.";
+const overview = "RevCraft provides OTA management, revenue management, digital marketing, Meta advertising, social media management, AI-assisted video and creative production, hotel website development, online reputation management and hospitality consulting. Selected properties may also be considered for a property operations and marketing partnership.";
 
 const topics: Topic[] = [
   {
@@ -36,12 +36,12 @@ const topics: Topic[] = [
   {
     id: "pricing",
     keywords: ["price","pricing","how much","charges","fees","cost","quote","packages","budget"],
-    answer: "We don’t list fixed prices. For a quote, share your property location, room count and the services you need with our team on WhatsApp.",
+    answer: "Our indicative monthly packages start at ₹15,000 (Essential), ₹30,000 (Growth) and ₹50,000 (Premium). Final pricing depends on property size and scope. Advertising spend is separate; photography, major video production and website development may be quoted separately. Revenue-share partnerships are negotiated independently.",
   },
   {
     id: "guest-markets",
     keywords: ["guest cities","guest markets","target cities","target markets","guest locations","guests from","north india","karnataka","tamil nadu","andhra","hyderabad","bengaluru","bangalore","chennai","delhi"],
-    answer: "The campaign planner covers 47 guest cities across Karnataka, Tamil Nadu, Andhra Pradesh and North India, plus Hyderabad. Pick a city to preview an ad for your property.",
+    answer: "Our operating destinations are Coorg, Wayanad and Ooty. Guest-market targeting is planned according to each property’s audience and campaign brief.",
   },
   {
     id: "destinations",
@@ -51,7 +51,7 @@ const topics: Topic[] = [
   {
     id: "advertising",
     keywords: ["google ads","meta ads","chatgpt ads","advertising","digital marketing","facebook","instagram","ads"],
-    answer: "Google Ads can reach people searching for stays. Meta Ads can show your property on Facebook and Instagram. We can also check eligibility for a ChatGPT Ads pilot.",
+    answer: "We plan Google Ads and Meta Ads (Facebook and Instagram) around the property, target audience and campaign objective. Advertising budgets are paid separately by the client. Campaign performance is reviewed without promising guaranteed bookings or revenue.",
   },
   {
     id: "seo",
@@ -61,7 +61,7 @@ const topics: Topic[] = [
   {
     id: "office",
     keywords: ["office","address","based","located","office location"],
-    answer: `Our registered office is at ${CONTACT.locationLabel}.`,
+    answer: "RevCraft serves hospitality businesses in Coorg, Karnataka; Wayanad, Kerala; and Ooty, Tamil Nadu. We do not claim a physical office in each destination.",
   },
   {
     id: "audit",
@@ -109,12 +109,12 @@ const topics: Topic[] = [
   {
     id: "help-my-resort",
     keywords: ["help my resort", "help my hotel", "how can revcraft help", "why revcraft"],
-    answer: `RevCraft helps by bringing OTA distribution, channel management, guest communication and AI review management into one coordinated system — so your team spends less time on manual channel updates and more time on guests. The best next step is a short conversation about your property specifically — I can connect you with the RevCraft team.`,
+    answer: "RevCraft helps hospitality businesses strengthen their brand, digital visibility, OTA distribution, revenue decisions and marketing. Selected property owners can also enquire about a separately negotiated property operations and marketing partnership. The best next step is a conversation about your property and goals.",
   },
   {
     id: "clients",
     keywords: ["client", "clients", "customers", "who do you work with"],
-    answer: `RevCraft currently works with ${CLIENTS.map((c) => c.name).join(" and ")}. Both are hospitality clients supported with OTA and channel management services.`,
+    answer: "We can explain our service approach and share approved project references when available. We do not publish unverified client counts, testimonials or performance claims.",
   },
   {
     id: "cloudsview",

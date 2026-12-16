@@ -248,4 +248,36 @@ export const pages = {
       ["OTA management", "/services/ota-management"],
     ],
   },
+
+  "/property-operations-partnership": {
+    name: "Property Operations & Revenue-Share Partnership | RevCraft",
+    description: "A tailored property operations and marketing partnership for selected hospitality properties in Coorg, Wayanad and Ooty.",
+    breadcrumbs: [["Home", "/"], ["Property Partnership", "/property-operations-partnership"]],
+  },
+  "/pricing": {
+    name: "Hospitality Marketing & Management Pricing | RevCraft",
+    description: "Indicative monthly service packages for hotels, resorts, villas and homestays.",
+    breadcrumbs: [["Home", "/"], ["Pricing", "/pricing"]],
+  },
+  "/industries": {
+    name: "Hospitality Businesses We Serve | RevCraft",
+    description: "Support for luxury resorts, boutique hotels, homestays, villas, nature resorts and independent hotels.",
+    breadcrumbs: [["Home", "/"], ["Industries", "/industries"]],
+  },
+  "/portfolio": {
+    name: "Hospitality Portfolio & Creative Work | RevCraft",
+    description: "Illustrative examples of hospitality branding, creative production, websites and campaign planning.",
+    breadcrumbs: [["Home", "/"], ["Portfolio", "/portfolio"]],
+  },
+  "/insights": {
+    name: "Hospitality Insights & Hotel Marketing Guides | RevCraft",
+    description: "Practical guidance on hotel marketing, OTA management, revenue strategy, resort branding and operations.",
+    breadcrumbs: [["Home", "/"], ["Insights", "/insights"]],
+  },
+
+  "/services/revenue-management": { name: "Hotel Revenue Management | RevCraft", description: "Room pricing, competitor analysis, occupancy, ADR, RevPAR and seasonal revenue strategy for hospitality businesses.", breadcrumbs: [["Home","/"],["Services","/services"],["Revenue Management","/services/revenue-management"]] },
+  "/services/digital-marketing": { name: "Hospitality Digital Marketing | RevCraft", description: "Hospitality marketing strategy, Google Ads, local SEO and Google Business Profile support.", breadcrumbs: [["Home","/"],["Services","/services"],["Digital Marketing","/services/digital-marketing"]] },
+  "/services/social-media-management": { name: "Hotel Social Media Management | RevCraft", description: "Social content calendars, creative posts, stories, reels and performance reporting for hotels.", breadcrumbs: [["Home","/"],["Services","/services"],["Social Media","/services/social-media-management"]] },
+  "/services/online-reputation-management": { name: "Online Reputation Management for Hotels | RevCraft", description: "Guest feedback analysis, review monitoring and professional review response support.", breadcrumbs: [["Home","/"],["Services","/services"],["Online Reputation","/services/online-reputation-management"]] },
+  "/services/hospitality-consulting": { name: "Hospitality Consulting | RevCraft", description: "Digital presence audits, OTA audits, competitor analysis and hospitality growth planning.", breadcrumbs: [["Home","/"],["Services","/services"],["Hospitality Consulting","/services/hospitality-consulting"]] },
 } as const;
