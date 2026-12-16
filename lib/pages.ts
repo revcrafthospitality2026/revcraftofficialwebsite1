@@ -274,4 +274,10 @@ export const pages = {
     description: "Practical guidance on hotel marketing, OTA management, revenue strategy, resort branding and operations.",
     breadcrumbs: [["Home", "/"], ["Insights", "/insights"]],
   },
+
+  "/services/revenue-management": { name: "Hotel Revenue Management | RevCraft", description: "Room pricing, competitor analysis, occupancy, ADR, RevPAR and seasonal revenue strategy for hospitality businesses.", breadcrumbs: [["Home","/"],["Services","/services"],["Revenue Management","/services/revenue-management"]] },
+  "/services/digital-marketing": { name: "Hospitality Digital Marketing | RevCraft", description: "Hospitality marketing strategy, Google Ads, local SEO and Google Business Profile support.", breadcrumbs: [["Home","/"],["Services","/services"],["Digital Marketing","/services/digital-marketing"]] },
+  "/services/social-media-management": { name: "Hotel Social Media Management | RevCraft", description: "Social content calendars, creative posts, stories, reels and performance reporting for hotels.", breadcrumbs: [["Home","/"],["Services","/services"],["Social Media","/services/social-media-management"]] },
+  "/services/online-reputation-management": { name: "Online Reputation Management for Hotels | RevCraft", description: "Guest feedback analysis, review monitoring and professional review response support.", breadcrumbs: [["Home","/"],["Services","/services"],["Online Reputation","/services/online-reputation-management"]] },
+  "/services/hospitality-consulting": { name: "Hospitality Consulting | RevCraft", description: "Digital presence audits, OTA audits, competitor analysis and hospitality growth planning.", breadcrumbs: [["Home","/"],["Services","/services"],["Hospitality Consulting","/services/hospitality-consulting"]] },
 } as const;
