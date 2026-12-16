@@ -37,3 +37,12 @@ steps for Vercel:
 
 For a self-hosted Node server: `npm run build` then `npm run start`
 (defaults to port 3000; set `PORT` to change it).
+
+
+## RevCraft service pages
+
+The site includes dedicated pages for the core service categories, indicative monthly packages at ₹15,000 / ₹30,000 / ₹50,000, industries served, portfolio placeholders and hospitality insights. The **Property Operations & Marketing Partnership** page explains individual assessment, negotiated revenue share, documented expense allocation and owner-retained property ownership. The property enquiry form creates a WhatsApp draft; it does not save submissions to a database.
+
+Operating destinations promoted on the website: Coorg, Wayanad and Ooty only. Do not add an unverified office address, client testimonial, campaign result or guarantee.
+
+Copy `.env.example` to `.env.local` for local configuration. The AI assistant uses the optional server-side `ANTHROPIC_API_KEY`; without it, the local FAQ fallback remains available.
