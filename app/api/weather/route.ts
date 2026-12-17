@@ -2,12 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { describeWeatherCode } from "@/lib/weather";
 import { SITE_URL } from "@/lib/site.mjs";
 
-// Representative towns for these hill regions. Visitors never supply coordinates.
-const places = {
-  coorg: { name: "Coorg", town: "Madikeri", lat: 12.4244, lon: 75.7382 },
-  wayanad: { name: "Wayanad", town: "Kalpetta", lat: 11.6087, lon: 76.0834 },
-  ooty: { name: "Ooty", town: "Ooty", lat: 11.4102, lon: 76.695 },
-};
+import { places } from "@/lib/heroWeather";
 type Period = {
   time: string;
   data: {

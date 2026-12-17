@@ -106,24 +106,6 @@
   .owner-columns svg { width:1.68rem; height:1.68rem; }
 }
 
-/* The location selection changes the hero even while the weather is loading. */
-.hero:has(.live-weather[data-place="Coorg"]) {
-  --landscape: url(/coorg.webp);
-}
-.hero:has(.live-weather[data-place="Ooty"]) {
-  --landscape: url(/ooty.webp);
-}
-@media (max-width:660px) {
-  .hero:has(.live-weather[data-place="Coorg"]) {
-    --landscape: url(/coorg-small.webp);
-    background-position: 74% center;
-  }
-  .hero:has(.live-weather[data-place="Ooty"]) {
-    --landscape: url(/ooty-small.webp);
-    background-position: 76% center;
-  }
-}
-
 /* Keep the weather independent of the heading and booking actions. */
 .live-weather {
   position: absolute;
@@ -230,3 +212,35 @@
 }
 .founder strong { color: var(--pine); font-size: 1.16rem; font-weight: 750; }
 .founder span { color: #745425; font-size: .9rem; font-weight: 650; }
+
+/* The daylight and weather layers sit behind the text and controls. */
+#home {
+  position: relative;
+  --landscape: var(--light,linear-gradient(transparent,transparent)),var(--sky,linear-gradient(transparent,transparent)),var(--scene-mobile,var(--scene));
+  background-position: 55% 14%;
+}
+#home[data-phase="sunrise"] { --light: linear-gradient(165deg,#ffcdaa55,transparent 50%,#35456529); }
+#home[data-phase="sunset"] { --light: linear-gradient(170deg,#e6743c55,transparent 58%,#33153338); }
+#home[data-sky="partial"] { --sky: radial-gradient(ellipse at 65% 0%,#ced6e085,transparent 48%); }
+#home[data-sky="fog"] { --sky: radial-gradient(ellipse at 65% 40%,#dce6e4ad,transparent 67%); }
+#home[data-phase="night"]:is([data-sky="cloud"],[data-sky="fog"]) {
+  --light: linear-gradient(#021333d9,#07183188 58%,#031223ac);
+}
+#home[data-rain]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url(/rain.svg) repeat;
+  opacity: .5;
+}
+#home[data-rain="light"]::before { opacity: .28; }
+#home[data-rain="heavy"]::before { opacity: .78; background-size: 150px 240px; }
+@media (prefers-reduced-motion: no-preference) {
+  #home[data-rain]::before { animation: rainfall .52s linear infinite; }
+  #home[data-rain="heavy"]::before { animation-duration: .35s; }
+}
+@keyframes rainfall { to { background-position: 0 240px; } }
+@media (max-width:660px) {
+  #home { --scene-mobile: var(--compact); background-position: 65% center; }
+}

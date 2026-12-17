@@ -29,9 +29,7 @@ export default function Page() {
       />
       <StructuredData path={path} />
 
-      <section className="hero" id="home">
-        <div className="wrap hero-inner">
-          <LiveWeather />
+      <LiveWeather>
           <div className="hero-content">
             <div className="eyebrow">Coorg · Wayanad · Ooty</div>
             <h1>
@@ -59,8 +57,7 @@ export default function Page() {
               </a>
             </div>
           </div>
-        </div>
-      </section>
+      </LiveWeather>
       <section
         className="owner-services"
         id="services"

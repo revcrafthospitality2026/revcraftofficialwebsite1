@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import { heroScene, places } from "@/lib/heroWeather";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import {
   ChevronDown,
   Cloud,
@@ -35,8 +36,11 @@ function WeatherIcon({ code, night }: Conditions) {
   if (code === 73) return <Snowflake />;
   return code < 0 ? <Thermometer /> : <CloudRain />;
 }
-function Reading({ place }: { place: string }) {
-  const [data, setData] = useState<Conditions | null | undefined>();
+function useWeather(place: string) {
+  const [reading, setReading] = useState<{
+    place: string;
+    data: Conditions | null;
+  }>();
   useEffect(() => {
     let stopped = false;
     let controller: AbortController | undefined;
@@ -58,9 +62,9 @@ function Reading({ place }: { place: string }) {
           !Number.isFinite(Date.parse(result.time))
         )
           throw new Error("Incomplete reading");
-        if (!stopped) setData(result);
+        if (!stopped) setReading({ place, data: result });
       } catch {
-        if (!stopped) setData(null);
+        if (!stopped) setReading({ place, data: null });
       }
     }
     void load();
@@ -74,6 +78,15 @@ function Reading({ place }: { place: string }) {
     };
   }, [place]);
 
+  return reading?.place === place ? reading.data : undefined;
+}
+function Reading({
+  data,
+  night,
+}: {
+  data: Conditions | null | undefined;
+  night: boolean;
+}) {
   if (!data)
     return (
       <span className="weather-status">
@@ -101,67 +114,106 @@ function Reading({ place }: { place: string }) {
       title={description}
       aria-label={description}
     >
-      <WeatherIcon {...data} />
+      <WeatherIcon {...data} night={night} />
       <strong>{data.temperature}°C</strong>
       <span className="weather-detail">{data.label}</span>
     </span>
   );
 }
-export function LiveWeather() {
+export function LiveWeather({ children }: { children: ReactNode }) {
   const [showSource, setShowSource] = useState(false);
   const [place, setPlace] = useState("Wayanad");
+  const data = useWeather(place);
+  const [now, setNow] = useState<Date>();
+  useEffect(() => {
+    const tick = () => setNow(new Date());
+    const start = window.setTimeout(tick, 0);
+    const timer = window.setInterval(tick, 60000);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      window.clearTimeout(start);
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, []);
+  const key = place.toLowerCase() as keyof typeof places;
+  const scene = heroScene(places[key], data?.code ?? -1, now);
+  const file = "/" + key + scene.suffix;
+  const style = {
+    "--scene": "url(" + file + ".webp)",
+    "--compact": "url(" + file + (scene.suffix ? "" : "-small") + ".webp)",
+  } as CSSProperties;
   return (
-    <aside className="live-weather" aria-label="Local weather" data-place={place}>
-      <label className="weather-place">
-        <select
-          aria-label="Weather location"
-          value={place}
-          onChange={(e) => setPlace(e.target.value)}
+    <section
+      className="hero"
+      id="home"
+      style={style}
+      data-phase={scene.phase}
+      data-sky={scene.sky}
+      data-rain={scene.rain}
+    >
+      <div className="wrap hero-inner">
+        <aside
+          className="live-weather"
+          aria-label="Local weather"
+          data-place={place}
         >
-          <option>Coorg</option>
-          <option>Wayanad</option>
-          <option>Ooty</option>
-        </select>
-        <ChevronDown aria-hidden="true" />
-      </label>
-      <span role="status">
-        <Reading key={place} place={place} />
-      </span>
-      <div
-        className="weather-info"
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) setShowSource(false);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Escape" && showSource) {
-            setShowSource(false);
-            e.currentTarget.querySelector("button")?.focus();
-          }
-        }}
-      >
-        <button
-          type="button"
-          aria-label="Weather data source"
-          aria-expanded={showSource}
-          onClick={(e) => {
-            e.currentTarget.focus();
-            setShowSource((open) => !open);
-          }}
-        >
-          <Info aria-hidden="true" />
-        </button>
-        {showSource && (
-          <div className="weather-source">
-            Weather estimates from{" "}
-            <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation">
-              MET Norway
-            </a>{" "}
-            ·{" "}
-            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{" "}
-            · Temperatures rounded to °C
+          <label className="weather-place">
+            <select
+              aria-label="Weather location"
+              value={place}
+              onChange={(e) => setPlace(e.target.value)}
+            >
+              <option>Coorg</option>
+              <option>Wayanad</option>
+              <option>Ooty</option>
+            </select>
+            <ChevronDown aria-hidden="true" />
+          </label>
+          <span role="status">
+            <Reading data={data} night={now ? scene.night : !!data?.night} />
+          </span>
+          <div
+            className="weather-info"
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget))
+                setShowSource(false);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape" && showSource) {
+                setShowSource(false);
+                e.currentTarget.querySelector("button")?.focus();
+              }
+            }}
+          >
+            <button
+              type="button"
+              aria-label="Weather data source"
+              aria-expanded={showSource}
+              onClick={(e) => {
+                e.currentTarget.focus();
+                setShowSource((open) => !open);
+              }}
+            >
+              <Info aria-hidden="true" />
+            </button>
+            {showSource && (
+              <div className="weather-source">
+                Weather estimates from{" "}
+                <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation">
+                  MET Norway
+                </a>{" "}
+                ·{" "}
+                <a href="https://creativecommons.org/licenses/by/4.0/">
+                  CC BY 4.0
+                </a>{" "}
+                · Temperatures rounded to °C
+              </div>
+            )}
           </div>
-        )}
+        </aside>
+        {children}
       </div>
-    </aside>
+    </section>
   );
 }
