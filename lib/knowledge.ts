@@ -245,5 +245,6 @@ export const QUICK_ACTIONS = [
   { label: "Guest cities", query: "Which guest cities can I target?" },
   { label: "Advertising", query: "Which advertising channels can I use?" },
   { label: "Office address", query: "Where is your office?" },
+  { label: "Careers", query: "Careers" },
   { label: "Contact", query: "How can I contact RevCraft?" },
 ];

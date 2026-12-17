@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { services } from "@/app/(marketing)/catalogue";
 import { useSelection } from "@/app/(marketing)/useSelection";
@@ -64,6 +64,39 @@ export default function ChatAgent() {
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
+  const [pending, setPending] = useState<ChatMessage | null>(null);
+  const [partial, setPartial] = useState("");
+  const followReply = useRef(true);
+
+  const finish = useCallback((message: ChatMessage) => {
+    setMessages(history => [...history, message]);
+    setPending(null);
+    setPartial("");
+    setThinking(false);
+  }, []);
+
+  useEffect(() => {
+    if (!pending) return;
+    const words = pending.content.match(/\S+\s*/g) ?? [];
+    let cursor = 0;
+    let timer: number;
+    const reveal = () => {
+      if (++cursor >= words.length || !panel.current?.open) {
+        finish(pending);
+        return;
+      }
+      setPartial(words.slice(0, cursor).join(""));
+      const pause = /[.!?]\s*$/.test(words[cursor - 1]) ? 140 : 0;
+      timer = window.setTimeout(reveal, Math.min(78, 3600 / words.length) + pause);
+    };
+    timer = window.setTimeout(reveal, 540);
+    return () => window.clearTimeout(timer);
+  }, [pending, finish]);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (list && partial && followReply.current) list.scrollTop = list.scrollHeight;
+  }, [partial]);
 
   useEffect(() => {
     const openHandler = () => show();
@@ -84,7 +117,7 @@ export default function ChatAgent() {
   useEffect(() => {
     const log = listRef.current;
     const last = log?.querySelector<HTMLElement>('[role="log"]')?.lastElementChild;
-    if (!log || !last) return;
+    if (!log || !last || !followReply.current) return;
     log.scrollTop += last.getBoundingClientRect().top - log.getBoundingClientRect().top - 12;
   }, [messages, thinking]);
 
@@ -96,6 +129,7 @@ export default function ChatAgent() {
       ...messages,
       { role: "user", content: query },
     ];
+    followReply.current = true;
     setMessages(nextHistory);
     setInput("");
     setThinking(true);
@@ -106,8 +140,12 @@ export default function ChatAgent() {
       reply = (await getAiReply(nextHistory)) ?? reply;
     }
 
-    setThinking(false);
-    setMessages((prev) => [...prev, { role: "assistant", ...answer, content: reply }]);
+    const response: ChatMessage = { role: "assistant", ...answer, content: reply };
+    if (!panel.current?.open || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish(response);
+    } else {
+      setPending(response);
+    }
   }
 
   const latest = messages.at(-1);
@@ -159,7 +197,11 @@ export default function ChatAgent() {
             <X aria-hidden="true" />
           </button>
         </div>
-        <div className={styles.scroll} ref={listRef}>
+        <div className={styles.scroll} ref={listRef}
+          onScroll={event => {
+            const list = event.currentTarget;
+            if (thinking) followReply.current = list.scrollHeight - list.scrollTop - list.clientHeight < 36;
+          }}>
           <div
             role="log"
             aria-label="Conversation with Arun"
@@ -170,10 +212,19 @@ export default function ChatAgent() {
                 {m.content}
               </div>
             ))}
-            {thinking && <div>Checking…</div>}
           </div>
+          {thinking && (
+            partial ? <div className={styles.bubble} aria-hidden="true">{partial}</div> :
+            <div className={styles.typing} role="status">
+              Arun is typing
+              <span aria-hidden="true"><i /><i /><i /></span>
+            </div>
+          )}
           {!thinking && (
             <div className={styles.assist}>
+              {latest?.careers && (
+                <Link className={styles.more} href="/careers" onClick={close}>Explore careers →</Link>
+              )}
               {item && (
                 <div className={styles.service}>
                   <Link href={"/services/" + item.slug} onClick={close}>
@@ -216,6 +267,11 @@ export default function ChatAgent() {
           )}
         </div>
         <div className={styles.bottom}>
+          {pending && (
+            <button type="button" className={styles.skipReply} onClick={() => finish(pending)}>
+              Show full reply
+            </button>
+          )}
           <form
             onSubmit={(e) => {
               e.preventDefault();

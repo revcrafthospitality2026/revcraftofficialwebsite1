@@ -7,6 +7,7 @@ export type ChatAnswer = {
   choices?: string[];
   quote?: boolean;
   browse?: boolean;
+  careers?: boolean;
 };
 
 const categories = ["Branding & design", "Content & creators", "Digital campaigns", "Bookings & sales"];
@@ -56,6 +57,8 @@ function calendar(q: string): ChatAnswer {
 
 export function serviceAnswer(raw: string, previous?: ServiceSlug): ChatAnswer | undefined {
   const q = normal(raw);
+  if (/\b(careers?|jobs?|vacanc(?:y|ies)|hiring|internships?|cv|resume|recruiting|open positions|join your team)\b/.test(q))
+    return {careers:true, content:"You can send a general career enquiry with your CV or portfolio. Include your location, area of interest and availability. Visit Careers for the email link."};
   const has = (phrase: string) => (" "+q+" ").includes(" "+normal(phrase)+" ");
   const names = (group: number) => services.filter(s => s.group === group).map(s => s.name);
   const category = categories.findIndex(has);

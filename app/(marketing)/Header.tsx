@@ -6,10 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { CONTACT } from "@/lib/constants";
 
 const homepage = [
+  ["/", "Home"],
   ["/services", "Services"],
   ["/destinations", "Locations"],
   ["/clients", "Our clients"],
   ["/about", "About us"],
+  ["/careers", "Careers"],
   ["/contact", "Contact"],
 ];
 const inside = [
@@ -19,6 +21,7 @@ const inside = [
   ["/clients", "Clients"],
   ["/guides/wayanad-resort-marketing", "Insights"],
   ["/about", "About"],
+  ["/careers", "Careers"],
 ];
 
 export function Header() {

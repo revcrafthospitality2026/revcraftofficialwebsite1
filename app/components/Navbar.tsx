@@ -6,6 +6,13 @@ import { Menu, X } from "lucide-react";
 import { BRAND, NAV_LINKS } from "@/lib/constants";
 import { openArunChat } from "@/lib/chatBus";
 
+const navigation = [
+  { href: "/", label: "Home" },
+  ...NAV_LINKS.filter(link => link.href !== "/contact"),
+  { href: "/careers", label: "Careers" },
+  { href: "/contact", label: "Contact" },
+];
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -45,8 +52,8 @@ export default function Navbar() {
           {BRAND.name}
         </Link>
 
-        <div className="hidden lg:flex items-center gap-9">
-          {NAV_LINKS.map((link) => (
+        <div className="hidden xl:flex items-center gap-5">
+          {navigation.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -66,7 +73,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="lg:hidden text-ivory p-2 -mr-2"
+          className="xl:hidden text-ivory p-2 -mr-2"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -79,9 +86,9 @@ export default function Navbar() {
       {open && (
         <div
           id="mobile-menu"
-          className="lg:hidden bg-pine border-t border-line-dark px-5 pb-8 pt-2 flex flex-col gap-1"
+          className="xl:hidden bg-pine border-t border-line-dark px-5 pb-8 pt-2 flex flex-col gap-1"
         >
-          {NAV_LINKS.map((link) => (
+          {navigation.map((link) => (
             <Link
               key={link.href}
               href={link.href}

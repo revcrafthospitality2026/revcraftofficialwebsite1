@@ -24,8 +24,8 @@ export const CONTACT = {
   phoneTel: "tel:+919591507528",
   whatsapp: "https://wa.me/919591507528",
   whatsappDisplay: "+91 95915 07528",
-  email: "revcrafthositality2026@gmail.com",
-  emailHref: "mailto:revcrafthositality2026@gmail.com",
+  email: "revcrafthospitality2026@gmail.com",
+  emailHref: "mailto:revcrafthospitality2026@gmail.com",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(officeAddress),
   locationLabel: officeAddress,
 };

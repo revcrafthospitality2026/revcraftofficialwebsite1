@@ -1,3 +1,4 @@
+import { Mail } from "lucide-react";
 import ScrollDiamond from "@/app/components/ScrollDiamond";
 import ChatAgent from "@/app/components/ChatAgent";
 import FooterCredits from "@/app/components/FooterCredits";
@@ -129,6 +130,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     </svg>
                     Chat on WhatsApp
                   </WhatsApp>
+                  <a className="footer-email" href={CONTACT.emailHref}>
+                    <Mail aria-hidden="true" />
+                    <span>{CONTACT.email}</span>
+                  </a>
                 </div>
                 <div className="footer-office">
                   <h2>Registered office</h2>

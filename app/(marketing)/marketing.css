@@ -201,7 +201,7 @@ dialog .button { width: 100%; margin: 1.4rem 0 1rem; }
   #nav { gap: 20px; }
   .split { gap: 5%; }
 }
-@media(max-width: 890px) {
+@media(max-width: 1110px) {
   :root { --nav: 74px; }
   .nav-actions { gap: .9rem; }
   #nav { display: none; position: absolute; top: 100%; inset-inline: 0; background: var(--deep); box-shadow: 0 15px 22px #00191235; padding: 1rem 5%; }
@@ -212,6 +212,8 @@ dialog .button { width: 100%; margin: 1.4rem 0 1rem; }
   #toggle span { width: 24px; height: 2px; background: currentColor; }
   .open #toggle span:first-child { transform: translateY(4px) rotate(45deg); }
   .open #toggle span:last-child { transform: translateY(-4px) rotate(-45deg); }
+}
+@media(max-width: 890px) {
   .hero { background-position: 65% center; }
   .hero-content p { max-width: 28rem; }
   .split { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
@@ -441,3 +443,14 @@ aside .button { padding-inline: 1.2rem; }
 @media (max-width: 355px) {
   .foot-nav { grid-template-columns: 1fr; }
 }
+
+#nav a { white-space:nowrap; }
+@media (min-width:1111px) and (max-width:1260px) {
+  #header #nav { gap:1rem; }
+  #nav a { font-size:.92rem; }
+  .header-inner .contact { padding-inline:1rem; }
+}
+.footer-contact { min-width:0; }
+.footer-email { max-width:100%; font-size:clamp(.86rem,1.06vw,.985rem); line-height:1.45; }
+.footer-email svg { flex:none; }
+.footer-email span { overflow-wrap:anywhere; }

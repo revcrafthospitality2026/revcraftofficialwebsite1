@@ -1,4 +1,9 @@
 export const pages = {
+  "/careers": {
+    name: "Careers in Hotel Marketing | RevCraft Hospitality",
+    description: "Explore branding, digital marketing and hotel distribution at RevCraft Hospitality. Learn how to send your CV or portfolio for a career enquiry.",
+    breadcrumbs: [["Home", "/"], ["Careers", "/careers"]],
+  },
   "/services/hotel-branding": {
     name: "Hotel Branding for Resorts & Independent Hotels | RevCraft",
     description: "Give guests a clear reason to remember your property. Brand positioning, logo direction, colours, typography and a guide for using them consistently.",
