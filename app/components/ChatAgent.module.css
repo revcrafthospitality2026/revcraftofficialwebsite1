@@ -235,3 +235,14 @@
     display: none;
   }
 }
+
+.assist { display:grid; gap:12px; font-size:13px; }
+.assist strong { font-size:12px; color:#745326; letter-spacing:.03em; }
+.service { background:#10362c; color:#fffdf6; display:flex; align-items:center; padding:10px 12px; border-radius:13px; gap:10px; justify-content:space-between; }
+.service a,.more { font-weight:750; line-height:1.45; text-decoration:none; }
+.service a { color:#ffedc9; padding:6px 0; }
+.service button { background:#f3d098; color:#10362c; font-weight:750; padding:8px 12px; border-radius:24px; white-space:nowrap; }
+.service button[aria-pressed=true] { background:#e2eee2; }
+.assist .more { text-align:left; width:fit-content; color:#134333; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#b58b42; padding:5px 0; }
+.assist > .topics:last-child:not(:first-child) { padding-top:12px; border-top:1px solid #deded4; }
+.service a:hover,.more:hover { text-decoration:underline; }

@@ -1,4 +1,6 @@
-import { BRAND, CONTACT, SERVICES, CLIENTS, OTA_PLATFORMS } from "./constants";
+import { BRAND, CONTACT, CLIENTS, OTA_PLATFORMS } from "./constants";
+
+import { services as catalogue } from "../app/(marketing)/catalogue";
 
 // Arun answers from this fixed knowledge base only — no invented facts.
 // Each topic has matching keywords and a short, concrete answer.
@@ -158,7 +160,7 @@ const topics: Topic[] = [
   },
 ];
 
-const GREETING = "Hi, I’m Arun, RevCraft’s virtual assistant. What would you like to know about marketing your property?";
+const GREETING = "Hi, I’m Arun, RevCraft’s virtual assistant. Choose from 21 services, ask about a trade show or tell me what your property needs.";
 
 const FALLBACK = "I don’t have that detail. You can ask our team on WhatsApp or call us below.";
 
@@ -198,7 +200,7 @@ export function findAnswer(rawQuery: string): string {
 // grounding context for a real model, so it answers from the same facts as the
 // local rule-based engine above rather than inventing anything.
 export function buildSystemPrompt(): string {
-  const services = SERVICES.map((s) => `- ${s.title}: ${s.description}`).join("\n");
+  const services = catalogue.map((s) => `- ${s.name}: ${s.summary} ${s.scope}`).join("\n");
   const clients = CLIENTS.map(
     (c) => `- ${c.name}: ${c.description}, supported with ${c.services.join(" and ")}.`
   ).join("\n");
@@ -234,10 +236,11 @@ Phone/WhatsApp: ${CONTACT.phoneDisplay} · Email: ${CONTACT.email}`;
 }
 
 export const QUICK_ACTIONS = [
-  { label: "Services", query: "What services do you offer?" },
+  { label: "All 21 services", query: "All services" },
+  { label: "Trade shows", query: "Trade show visits" },
+  { label: "Get a quote", query: "Get a quote" },
   { label: "OTA management", query: "How do you manage OTAs?" },
   { label: "Videos", query: "What videos can you create?" },
-  { label: "Pricing", query: "How much does it cost?" },
   { label: "Destinations", query: "Which destinations do you cover?" },
   { label: "Guest cities", query: "Which guest cities can I target?" },
   { label: "Advertising", query: "Which advertising channels can I use?" },

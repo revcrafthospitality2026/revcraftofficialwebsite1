@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { services } from "@/app/(marketing)/catalogue";
+import { useSelection } from "@/app/(marketing)/useSelection";
+import { serviceAnswer, type ChatAnswer } from "@/lib/serviceChat";
 import styles from "./ChatAgent.module.css";
 import { usePathname } from "next/navigation";
 import {
@@ -19,7 +23,7 @@ import {
   QUICK_ACTIONS,
 } from "@/lib/knowledge";
 
-type ChatMessage = { role: "user" | "assistant"; content: string };
+type ChatMessage = ChatAnswer & { role: "user" | "assistant" };
 
 async function getAiReply(history: ChatMessage[]): Promise<string | null> {
   const controller = new AbortController();
@@ -28,7 +32,7 @@ async function getAiReply(history: ChatMessage[]): Promise<string | null> {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ messages: history.slice(-8) }),
+      body: JSON.stringify({ messages: history.slice(-8).map(({role, content}) => ({role, content})) }),
       signal: controller.signal,
     });
     if (!res.ok) return null;
@@ -44,7 +48,10 @@ async function getAiReply(history: ChatMessage[]): Promise<string | null> {
 }
 
 export default function ChatAgent() {
-  const solutions = usePathname() === "/solutions";
+  const pathname = usePathname();
+  const solutions = pathname === "/solutions";
+  const current = services.find(s => pathname === "/services/" + s.slug);
+  const { selected, toggle } = useSelection();
   const panel = useRef<HTMLDialogElement>(null);
   function show() {
     panel.current?.showModal();
@@ -75,10 +82,10 @@ export default function ChatAgent() {
   }, [messages]);
 
   useEffect(() => {
-    listRef.current?.scrollTo({
-      top: listRef.current.scrollHeight,
-      behavior: "smooth",
-    });
+    const log = listRef.current;
+    const last = log?.querySelector<HTMLElement>('[role="log"]')?.lastElementChild;
+    if (!log || !last) return;
+    log.scrollTop += last.getBoundingClientRect().top - log.getBoundingClientRect().top - 12;
   }, [messages, thinking]);
 
   async function send(text: string) {
@@ -93,14 +100,22 @@ export default function ChatAgent() {
     setInput("");
     setThinking(true);
 
-    let reply = findAnswer(query);
+    const answer = serviceAnswer(query, messages.at(-1)?.service ?? current?.slug);
+    let reply = answer?.content ?? findAnswer(query);
     if (solutions && reply === getFallback()) {
       reply = (await getAiReply(nextHistory)) ?? reply;
     }
 
     setThinking(false);
-    setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
+    setMessages((prev) => [...prev, { role: "assistant", ...answer, content: reply }]);
   }
+
+  const latest = messages.at(-1);
+  const item = services.find(s => s.slug === latest?.service);
+  const close = () => panel.current?.close();
+  const suggestions = latest?.choices ?? (item ? item.related.map(slug =>
+    services.find(s => s.slug === slug)!.name) : []);
+  const actions = messages.length === 1 ? QUICK_ACTIONS : QUICK_ACTIONS.slice(0, 3);
 
   return (
     <>
@@ -157,18 +172,48 @@ export default function ChatAgent() {
             ))}
             {thinking && <div>Checking…</div>}
           </div>
-          <div className={styles.topics}>
-            {QUICK_ACTIONS.map((qa) => (
-              <button
-                key={qa.label}
-                type="button"
-                disabled={thinking}
-                onClick={() => send(qa.query)}
-              >
-                {qa.label}
-              </button>
-            ))}
-          </div>
+          {!thinking && (
+            <div className={styles.assist}>
+              {item && (
+                <div className={styles.service}>
+                  <Link href={"/services/" + item.slug} onClick={close}>
+                    {item.slug === "trade-show-visits" ? "Open trade show planner" : item.name} ↗
+                  </Link>
+                  <button type="button" aria-pressed={selected.includes(item.name)}
+                    onClick={() => toggle(item.name)}>
+                    {selected.includes(item.name) ? "✓ Added" : "+ Add"}
+                  </button>
+                </div>
+              )}
+              {suggestions.length > 0 && (
+                <>
+                  {item && <strong>{latest?.choices ? "Who would you like to meet?" : "Related services"}</strong>}
+                  <div className={styles.topics}>
+                    {suggestions.map(name => (
+                      <button key={name} type="button" onClick={() => send(name)}>{name}</button>
+                    ))}
+                  </div>
+                </>
+              )}
+              {item && latest?.choices && (
+                <button type="button" className={styles.more}
+                  onClick={() => send("Related services")}>Related services →</button>
+              )}
+              {(latest?.browse || latest?.quote || selected.length > 0) && (
+                <Link className={styles.more} href="/#choose-services" onClick={close}>
+                  {selected.length ? "Review selection (" + selected.length + ") & get a quote" : "Choose services for a quote"} →
+                </Link>
+              )}
+              <div className={styles.topics}>
+                {current && current.slug !== item?.slug && (
+                  <button type="button" onClick={() => send(current.name)}>About {current.name}</button>
+                )}
+                {actions.filter(action => action.query !== messages.at(-2)?.content).map(action => (
+                  <button key={action.label} type="button" onClick={() => send(action.query)}>{action.label}</button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
         <div className={styles.bottom}>
           <form
