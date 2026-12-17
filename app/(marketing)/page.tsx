@@ -1,7 +1,6 @@
 import { ServicePicker } from "./ServicePicker";
 import { metadataFor, StructuredData } from "@/lib/marketing";
 import Link from "next/link";
-import { MarketingOffers, VideoOffers } from "@/app/(marketing)/services/MarketingOffers";
 import { CONTACT } from "@/lib/constants";
 import { CampaignPlanner } from "@/app/(marketing)/CampaignPlanner";
 import { LiveWeather } from "@/app/(marketing)/LiveWeather";
@@ -40,8 +39,8 @@ export default function Page() {
               <br /> <em>your hotel or resort.</em>
             </h1>
             <p>
-              We run your ads, manage your listings across all major hotel
-              booking sites, and help guests book directly with you.
+              From branding and resort films to Google Ads, Meta campaigns and
+              booking site management, choose the services your property needs.
             </p>
             <div className="actions">
               <a
@@ -55,8 +54,8 @@ export default function Page() {
                 </svg>
                 Chat on WhatsApp
               </a>
-              <a className="button outline" href="#how-it-works">
-                See how it works
+              <a className="button outline" href="#choose-services">
+                Explore 21 services
               </a>
             </div>
           </div>
@@ -141,21 +140,6 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="section services catalogue">
-        <div className="wrap">
-          <div className="section-heading">
-            <h2>More ways to reach guests</h2>
-            <Link className="text-link" href="/services">
-              All services
-            </Link>
-          </div>
-          <div className="offer-grid">
-            <MarketingOffers />
-          </div>
-          <VideoOffers />
-        </div>
-      </section>
-      <CampaignPlanner />
       <section className="clients section" id="clients">
         <div className="wrap">
           <div className="section-heading">
@@ -185,6 +169,7 @@ export default function Page() {
           <p className="image-note">Resort images are illustrative.</p>
         </div>
       </section>
+      <CampaignPlanner />
       <section className="section owner-questions" id="questions">
         <div className="wrap split">
           <div>

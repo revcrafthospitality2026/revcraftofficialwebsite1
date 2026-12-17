@@ -1,3 +1,4 @@
+import { RelatedServices } from "../RelatedServices";
 import { metadataFor, StructuredData } from "@/lib/marketing";
 import Link from "next/link";
 import { WhatsApp } from "@/app/(marketing)/Enquiries";
@@ -59,11 +60,6 @@ export default function Page() {
             use. We’ll check the available connections and identify any manual
             steps before recommending a change.
           </p>
-          <div className="related">
-            <h2>Related services</h2>
-            <Link href="/services/ota-management">OTA management</Link>
-            <Link href="/services/google-ads-for-hotels">Google Ads</Link>
-          </div>
           <section className="regions">
             <div className="wrap">
               <h2>Explore marketing by destination</h2>
@@ -95,6 +91,7 @@ export default function Page() {
           </Link>
         </aside>
       </div>
+      <RelatedServices path={path} />
     </>
   );
 }

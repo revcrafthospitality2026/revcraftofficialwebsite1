@@ -48,3 +48,17 @@
   .quote { font-size:12px; padding-left:12px; gap:9px; }
   .quote a:last-child { padding:11px; }
 }
+.card { position:relative; }
+.card h3 a::after { content:""; position:absolute; inset:0; border-radius:4px; }
+.card h3 a:focus-visible::after { outline:3px solid #bb893a; }
+.card h3 svg { width:.75em; height:.75em; color:#946b30; transition:transform .2s; }
+.card:hover h3 svg { transform:translate(2px,-2px); }
+.card button,.card details { position:relative; z-index:1; }
+.card details { pointer-events:none; }
+.card summary,.card details p { pointer-events:auto; }
+.picker .top .detailAdd { background:var(--pine); color:white; padding:13px 21px; border-radius:30px; gap:10px; font-weight:700; }
+.picker .top .detailAdd[aria-pressed=true] { background:#e6eadb; color:var(--pine); }
+.suggestions { margin-top:34px; }
+.suggestions .card { padding-block:26px; }
+.suggestions .card > svg { color:#956725; width:30px; height:30px; stroke-width:1.4; }
+.suggestions .card h3 { margin-top:18px; }

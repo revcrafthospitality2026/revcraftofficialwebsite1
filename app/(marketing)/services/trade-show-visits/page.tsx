@@ -1,3 +1,4 @@
+import { TradePlanner } from "./TradePlanner";
 import { metadataFor } from "@/lib/marketing";
 import { HotelService } from "../HotelService";
 const path = "/services/trade-show-visits";
@@ -7,7 +8,8 @@ export default function Page() {
   return (
     <HotelService
       path={path}
-      intro="A Wayanad resort with empty midweek rooms could meet tour operators who plan group trips from Hyderabad. We help you decide whom to meet, what rates to share and how to follow up."
+      planner={<TradePlanner />}
+      intro="Meet travel agents, tour operators and event planners who can bring groups to your property. We help you shortlist events, prepare rates and follow up on the dates buyers request."
       prompt="Share the event you have in mind, your room count and the types of groups you can host."
     >
       <h3>Choose an event and agree who attends</h3>

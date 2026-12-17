@@ -1,9 +1,110 @@
 export const pages = {
+  "/services/hotel-branding": {
+    name: "Hotel Branding for Resorts & Independent Hotels | RevCraft",
+    description: "Give guests a clear reason to remember your property. Brand positioning, logo direction, colours, typography and a guide for using them consistently.",
+    service: "Hotel branding",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["Hotel branding", "/services/hotel-branding"],
+    ],
+  },
+  "/services/digital-marketing-strategy": {
+    name: "Digital marketing strategy for Hotels & Resorts | RevCraft",
+    description: "Decide where to reach guests and how to spend your budget. A review of current channels, target guest cities, seasonal priorities and a campaign calendar.",
+    service: "Digital marketing strategy",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["Digital marketing strategy", "/services/digital-marketing-strategy"],
+    ],
+  },
+  "/services/social-media-management": {
+    name: "Social media management for Hotels & Resorts | RevCraft",
+    description: "Keep your Instagram and Facebook pages active throughout the season. A publishing calendar, post scheduling, community replies and monthly performance updates.",
+    service: "Social media management",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["Social media management", "/services/social-media-management"],
+    ],
+  },
+  "/services/graphic-design": {
+    name: "Graphic design for Hotels & Resorts | RevCraft",
+    description: "Create a consistent look for your offers and guest materials. Offer creatives, brochures, story templates and digital banners in your brand colours.",
+    service: "Graphic design",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["Graphic design", "/services/graphic-design"],
+    ],
+  },
+  "/services/hotel-photography": {
+    name: "Hotel photography for Hotels & Resorts | RevCraft",
+    description: "Show rooms, dining and views as guests will experience them. Shot planning and edited property images for booking sites, social media and your website.",
+    service: "Hotel photography",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["Hotel photography", "/services/hotel-photography"],
+    ],
+  },
+  "/services/revenue-management": {
+    name: "Revenue management for Hotels & Resorts | RevCraft",
+    description: "Plan room prices around occupancy, weekends and local demand. A rate calendar, review of upcoming availability and recommendations for low-demand dates.",
+    service: "Revenue management",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["Revenue management", "/services/revenue-management"],
+    ],
+  },
+  "/services/local-seo": {
+    name: "Local SEO for Hotels & Resorts | RevCraft",
+    description: "Help travellers find your property on Google Search and Maps. Google Business Profile updates, destination keywords and search-friendly page improvements.",
+    service: "Local SEO",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["Local SEO", "/services/local-seo"],
+    ],
+  },
+  "/services/review-management": {
+    name: "Review management for Hotels & Resorts | RevCraft",
+    description: "Respond to guest feedback and spot recurring issues. Review monitoring, AI-assisted response drafts and approval by your team.",
+    service: "Review management",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["Review management", "/services/review-management"],
+    ],
+  },
+  "/services/guest-messaging": {
+    name: "Guest messaging for Hotels & Resorts | RevCraft",
+    description: "Keep guests informed from the first enquiry to checkout. Enquiry templates, pre-arrival reminders and post-stay feedback requests.",
+    service: "Guest messaging",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["Guest messaging", "/services/guest-messaging"],
+    ],
+  },
+  "/services/reels-video-editing": {
+    name: "Reels & video editing for Hotels & Resorts | RevCraft",
+    description: "Turn your existing footage into short, shareable stories. Clip selection, editing, subtitles, music and vertical exports for social platforms.",
+    service: "Reels & video editing",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Services", "/services"],
+      ["Reels & video editing", "/services/reels-video-editing"],
+    ],
+  },
+
   "/services/ai-generated-videos": {
-    name: "AI-Generated Videos for Hotels | RevCraft",
+    name: "AI Content Creation & Videos for Hotels | RevCraft",
     description:
       "Create AI-generated videos for your hotel or resort using approved property photos, seasonal offers, voiceovers and captions for social media and ads.",
-    service: "AI-Generated Videos",
+    service: "AI content creation",
     breadcrumbs: [
       ["Home", "/"],
       ["Services", "/services"],
@@ -171,7 +272,7 @@ export const pages = {
   "/": {
     name: "Hotel Marketing in Coorg, Wayanad & Ooty | RevCraft",
     description:
-      "Get more direct bookings for your hotel or resort in Coorg, Wayanad or Ooty. RevCraft runs your ads and manages prices and availability on booking sites.",
+      "Explore hotel branding, digital marketing, video production, Google Ads and OTA management for resorts in Coorg, Wayanad and Ooty. Choose services individually.",
   },
   "/services/channel-management": {
     name: "Hotel Channel Manager Setup & Support | RevCraft",

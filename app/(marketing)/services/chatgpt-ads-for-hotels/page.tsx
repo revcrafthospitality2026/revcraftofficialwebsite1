@@ -1,3 +1,4 @@
+import { RelatedServices } from "../RelatedServices";
 import { metadataFor, StructuredData } from "@/lib/marketing";
 import Link from "next/link";
 import { WhatsApp } from "@/app/(marketing)/Enquiries";
@@ -59,13 +60,6 @@ export default function Page() {
             independently, and an advertiser cannot buy a place in those
             answers.
           </p>
-          <div className="related">
-            <h2>Related services</h2>
-            <Link href="/services/google-ads-for-hotels">Google Ads</Link>
-            <Link href="/services/hotel-website-seo">
-              Hotel websites &amp; SEO
-            </Link>
-          </div>
           <section className="regions">
             <div className="wrap">
               <h2>Explore marketing by destination</h2>
@@ -97,6 +91,7 @@ export default function Page() {
           </Link>
         </aside>
       </div>
+      <RelatedServices path={path} />
     </>
   );
 }

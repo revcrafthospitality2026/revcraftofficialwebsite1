@@ -1,6 +1,6 @@
 import { metadataFor, StructuredData } from "@/lib/marketing";
 import Link from "next/link";
-import { MarketingOffers, VideoOffers } from "@/app/(marketing)/services/MarketingOffers";
+import { ServicePicker } from "../ServicePicker";
 import { WhatsApp } from "@/app/(marketing)/Enquiries";
 const path = "/services";
 export const metadata = metadataFor(path);
@@ -14,80 +14,14 @@ export default function Page() {
         <span aria-current="page">Services</span>
       </nav>
       <section className="wrap intro">
-        <h1>Hotel advertising and booking services</h1>
+        <h1>Hotel marketing and booking services</h1>
         <p>
           Choose a service based on where you lose bookings. A quiet enquiry
           inbox calls for a different approach from a busy one full of requests
           for sold-out dates.
         </p>
       </section>
-      <section className="section services catalogue">
-        <div className="wrap">
-          <h2>Find the right service</h2>
-          <div className="offer-grid">
-            <MarketingOffers />
-            <Link className="offer" href="/services/google-ads-for-hotels">
-              <svg aria-hidden="true">
-                <use href="#search" />
-              </svg>
-              <h3>Google Ads</h3>
-              <p>
-                Reach guests who are searching for a stay in your destination.
-              </p>
-            </Link>
-            <Link className="offer" href="/services/meta-ads-for-hotels">
-              <svg aria-hidden="true">
-                <use href="#film" />
-              </svg>
-              <h3>Meta Ads</h3>
-              <p>
-                Turn a room tour or a seasonal offer into a conversation about
-                dates.
-              </p>
-            </Link>
-            <Link className="offer" href="/services/chatgpt-ads-for-hotels">
-              <svg aria-hidden="true">
-                <use href="#chat" />
-              </svg>
-              <h3>ChatGPT Ads</h3>
-              <p>
-                Test a sponsored placement for a specific trip or stay package.
-              </p>
-            </Link>
-            <Link className="offer" href="/services/ota-management">
-              <svg aria-hidden="true">
-                <use href="#booking" />
-              </svg>
-              <h3>OTA management</h3>
-              <p>
-                Keep room listings, policies and offers accurate on booking
-                sites.
-              </p>
-            </Link>
-            <Link className="offer" href="/services/channel-management">
-              <svg aria-hidden="true">
-                <use href="#channels" />
-              </svg>
-              <h3>Channel management</h3>
-              <p>
-                Connect rates and room availability across your booking
-                channels.
-              </p>
-            </Link>
-            <Link className="offer" href="/services/hotel-website-seo">
-              <svg aria-hidden="true">
-                <use href="#web" />
-              </svg>
-              <h3>Hotel websites &amp; SEO</h3>
-              <p>
-                Help guests find your property and book directly from their
-                phones.
-              </p>
-            </Link>
-          </div>
-          <VideoOffers />
-        </div>
-      </section>
+      <ServicePicker />
       <section className="section">
         <div className="wrap">
           <h2>Where to start</h2>

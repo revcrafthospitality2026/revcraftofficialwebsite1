@@ -1,20 +1,23 @@
+import { RelatedServices } from "./RelatedServices";
 import Link from "next/link";
 import { StructuredData } from "@/lib/marketing";
 import { pages } from "@/lib/pages";
-import { HOTEL_MARKETING } from "@/lib/constants";
+import type { ServiceSlug } from "../catalogue";
 import { WhatsApp } from "../Enquiries";
 
-type ServicePath = `/services/${(typeof HOTEL_MARKETING)[number]["id"]}`;
+type ServicePath = `/services/${ServiceSlug}`;
 export function HotelService({
   path,
   intro,
   prompt,
   children,
+  planner,
 }: {
   path: ServicePath;
   intro: string;
   prompt: string;
   children: React.ReactNode;
+  planner?: React.ReactNode;
 }) {
   const title = pages[path].service;
   return (
@@ -31,25 +34,15 @@ export function HotelService({
         <h1>
           {path === "/services/resort-activity-videos"
             ? "On-site filming for resort activities"
-            : title + " for hotels and resorts"}
+            : path === "/services/hotel-branding" ? "Hotel branding" : title + " for hotels and resorts"}
         </h1>
         <p>{intro}</p>
       </section>
+      {planner}
       <div className="wrap detail">
         <article className="reading">
           <h2>How we work with your team</h2>
           {children}
-          <div className="related">
-            <h2>Related services</h2>
-            {HOTEL_MARKETING.filter(
-              (item) => path !== `/services/${item.id}`,
-            ).map((item) => (
-              <Link key={item.id} href={`/services/${item.id}`}>
-                {item.title}
-              </Link>
-            ))}
-            <Link href="/services">All hotel services</Link>
-          </div>
         </article>
         <aside>
           <div className="eyebrow">Talk to RevCraft</div>
@@ -66,6 +59,7 @@ export function HotelService({
           </Link>
         </aside>
       </div>
+      <RelatedServices path={path} />
     </>
   );
 }
