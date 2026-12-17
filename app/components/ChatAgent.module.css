@@ -247,36 +247,39 @@
 .assist > .topics:last-child:not(:first-child) { padding-top:12px; border-top:1px solid #deded4; }
 .service a:hover,.more:hover { text-decoration:underline; }
 
+.bottom > .replyStatus {
+  margin:0 0 10px;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px;
+}
 .typing {
   display:flex;
   align-items:center;
-  gap:10px;
-  width:fit-content;
-  padding:11px 15px;
-  margin-bottom:12px;
-  border:1px solid #e2e3d8;
-  border-radius:15px 15px 15px 3px;
-  background:white;
-  color:#34594c;
-  font-size:14px;
+  gap:9px;
+  padding:8px 13px;
+  border-radius:16px 16px 16px 3px;
+  background:#10362c;
+  color:#fffdf6;
+  font-size:13px;
+  font-weight:650;
 }
-.typing span { display:flex; gap:4px; }
+.typing span { display:flex; align-items:center; gap:4px; }
 .typing i {
-  width:6px;
-  height:6px;
-  background:#987036;
-  border-radius:50%;
+  display:block;
+  font:normal 18px/1 Arial,sans-serif;
+  color:#ffd28a;
   animation:arunTyping .9s ease-in-out infinite;
 }
 .typing i:nth-child(2) { animation-delay:.12s; }
 .typing i:nth-child(3) { animation-delay:.24s; }
 @keyframes arunTyping {
-  0%,60%,100% { transform:translateY(0); opacity:.45; }
+  0%,60%,100% { transform:translateY(0); opacity:.75; }
   30% { transform:translateY(-4px); opacity:1; }
 }
 .bottom .skipReply {
   display:block;
-  margin:0 auto 8px;
+  margin:0;
   padding:5px 12px;
   background:#eef3ee;
   color:#134333;

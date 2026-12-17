@@ -77,11 +77,12 @@ export default function ChatAgent() {
 
   useEffect(() => {
     if (!pending) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const words = pending.content.match(/\S+\s*/g) ?? [];
     let cursor = 0;
     let timer: number;
     const reveal = () => {
-      if (++cursor >= words.length || !panel.current?.open) {
+      if (reduced || ++cursor >= words.length || !panel.current?.open) {
         finish(pending);
         return;
       }
@@ -89,7 +90,7 @@ export default function ChatAgent() {
       const pause = /[.!?]\s*$/.test(words[cursor - 1]) ? 140 : 0;
       timer = window.setTimeout(reveal, Math.min(78, 3600 / words.length) + pause);
     };
-    timer = window.setTimeout(reveal, 540);
+    timer = window.setTimeout(reveal, 1350);
     return () => window.clearTimeout(timer);
   }, [pending, finish]);
 
@@ -118,6 +119,10 @@ export default function ChatAgent() {
     const log = listRef.current;
     const last = log?.querySelector<HTMLElement>('[role="log"]')?.lastElementChild;
     if (!log || !last || !followReply.current) return;
+    if (thinking) {
+      log.scrollTop = log.scrollHeight;
+      return;
+    }
     log.scrollTop += last.getBoundingClientRect().top - log.getBoundingClientRect().top - 12;
   }, [messages, thinking]);
 
@@ -141,7 +146,7 @@ export default function ChatAgent() {
     }
 
     const response: ChatMessage = { role: "assistant", ...answer, content: reply };
-    if (!panel.current?.open || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!panel.current?.open) {
       finish(response);
     } else {
       setPending(response);
@@ -213,13 +218,7 @@ export default function ChatAgent() {
               </div>
             ))}
           </div>
-          {thinking && (
-            partial ? <div className={styles.bubble} aria-hidden="true">{partial}</div> :
-            <div className={styles.typing} role="status">
-              Arun is typing
-              <span aria-hidden="true"><i /><i /><i /></span>
-            </div>
-          )}
+          {partial && <div className={styles.bubble} aria-hidden="true">{partial}</div>}
           {!thinking && (
             <div className={styles.assist}>
               {latest?.careers && (
@@ -267,10 +266,18 @@ export default function ChatAgent() {
           )}
         </div>
         <div className={styles.bottom}>
-          {pending && (
-            <button type="button" className={styles.skipReply} onClick={() => finish(pending)}>
-              Show full reply
-            </button>
+          {thinking && (
+            <div className={styles.replyStatus}>
+              <div className={styles.typing} role="status">
+                Arun is typing
+                <span aria-hidden="true"><i>●</i><i>●</i><i>●</i></span>
+              </div>
+              {pending && (
+                <button type="button" className={styles.skipReply} onClick={() => finish(pending)}>
+                  Show full reply
+                </button>
+              )}
+            </div>
           )}
           <form
             onSubmit={(e) => {
