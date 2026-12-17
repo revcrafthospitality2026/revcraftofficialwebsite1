@@ -1,3 +1,4 @@
+import { ServicePicker } from "./ServicePicker";
 import { metadataFor, StructuredData } from "@/lib/marketing";
 import Link from "next/link";
 import { MarketingOffers, VideoOffers } from "@/app/(marketing)/services/MarketingOffers";
@@ -104,6 +105,7 @@ export default function Page() {
           </article>
         </div>
       </section>
+      <ServicePicker />
       <section className="section owner-process" id="how-it-works">
         <div className="wrap process-layout">
           <div className="veranda" aria-hidden="true"></div>
