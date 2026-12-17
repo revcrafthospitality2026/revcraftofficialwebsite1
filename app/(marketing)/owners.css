@@ -106,6 +106,24 @@
   .owner-columns svg { width:1.68rem; height:1.68rem; }
 }
 
+/* The location selection changes the hero even while the weather is loading. */
+.hero:has(.live-weather[data-place="Coorg"]) {
+  --landscape: url(/coorg.webp);
+}
+.hero:has(.live-weather[data-place="Ooty"]) {
+  --landscape: url(/ooty.webp);
+}
+@media (max-width:660px) {
+  .hero:has(.live-weather[data-place="Coorg"]) {
+    --landscape: url(/coorg-small.webp);
+    background-position: 74% center;
+  }
+  .hero:has(.live-weather[data-place="Ooty"]) {
+    --landscape: url(/ooty-small.webp);
+    background-position: 76% center;
+  }
+}
+
 /* Keep the weather independent of the heading and booking actions. */
 .live-weather {
   position: absolute;

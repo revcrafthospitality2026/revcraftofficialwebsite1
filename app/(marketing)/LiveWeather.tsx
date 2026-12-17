@@ -111,7 +111,7 @@ export function LiveWeather() {
   const [showSource, setShowSource] = useState(false);
   const [place, setPlace] = useState("Wayanad");
   return (
-    <aside className="live-weather" aria-label="Local weather">
+    <aside className="live-weather" aria-label="Local weather" data-place={place}>
       <label className="weather-place">
         <select
           aria-label="Weather location"
