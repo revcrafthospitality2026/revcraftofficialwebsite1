@@ -7,6 +7,11 @@ import { SITE_URL } from "./site.mjs";
 type Path = keyof typeof pages;
 const absolute = (path: string) => new URL(path, SITE_URL).href;
 function preview(path: Path) {
+  if (path === "/for-owners")
+    return {
+      url: absolute("/owner-estate.webp"),
+      alt: "Illustration of a coffee estate resort in Coorg at sunset",
+    };
   if (path === "/services/ai-generated-videos")
     return {
       url: absolute("/forest-ride.webp"),

@@ -8,6 +8,7 @@ import { CONTACT } from "@/lib/constants";
 const homepage = [
   ["/", "Home"],
   ["/services", "Services"],
+  ["/for-owners", "For Owners"],
   ["/destinations", "Locations"],
   ["/clients", "Our clients"],
   ["/about", "About us"],
@@ -17,6 +18,7 @@ const homepage = [
 const inside = [
   ["/", "Home"],
   ["/services", "Services"],
+  ["/for-owners", "For Owners"],
   ["/destinations", "Destinations"],
   ["/clients", "Clients"],
   ["/guides/wayanad-resort-marketing", "Insights"],
@@ -26,7 +28,7 @@ const inside = [
 
 export function Header() {
   const path = usePathname();
-  const home = path === "/";
+  const home = path === "/" || path === "/for-owners";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const header = useRef<HTMLElement>(null);

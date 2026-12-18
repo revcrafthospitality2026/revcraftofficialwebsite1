@@ -1,4 +1,10 @@
 export const pages = {
+  "/for-owners": {
+    name: "Resort Management, Leasing & Revenue Sharing | RevCraft",
+    description: "Compare resort leasing and revenue sharing in Coorg, Wayanad and Ooty. Explore how RevCraft manages marketing, bookings, staffing and daily operations.",
+    service: "Resort management, leasing and revenue sharing",
+    breadcrumbs: [["Home", "/"], ["For Owners", "/for-owners"]],
+  },
   "/careers": {
     name: "Careers in Hotel Marketing | RevCraft Hospitality",
     description:

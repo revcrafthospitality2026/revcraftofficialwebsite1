@@ -458,3 +458,11 @@ aside .button { padding-inline: 1.2rem; }
 .footer-email { max-width:100%; font-size:clamp(.86rem,1.06vw,.985rem); line-height:1.45; }
 .footer-email svg { flex:none; }
 .footer-email span { overflow-wrap:anywhere; }
+
+@media (min-width:1111px) {
+  #header #nav {gap:clamp(12px,calc(5vw - 44px),32px); white-space:nowrap}
+}
+@media (min-width:1111px) and (max-width:1280px) {
+  #header .header-inner {width:96%}
+  #header #nav a {font-size:.875rem}
+}

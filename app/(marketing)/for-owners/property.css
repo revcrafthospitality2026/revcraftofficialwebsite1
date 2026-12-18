@@ -1,0 +1,185 @@
+.propertyOwners {
+  background: #faf7ed;
+  color: #113b32;
+  font:
+    500 16px/1.7 Manrope,
+    sans-serif;
+  --estate-photo: url(/owner-estate.webp);
+  .estate,
+  section,
+  #discuss {
+    padding: 75px 7%;
+  }
+  .estate {
+    background:
+      linear-gradient(90deg, #051f19ec, #09211ab8 37%, transparent 83%),
+      linear-gradient(#031912bb, transparent 30%),
+      var(--estate-photo) center/cover;
+    color: #fff9e9;
+    padding-top: var(--nav);
+  }
+  article {
+    display: flex;
+    gap: 26px;
+  }
+  b {
+    display: block;
+    text-transform: uppercase;
+    font: 800 11px Manrope;
+    letter-spacing: 2px;
+    color: #956431;
+  }
+  .estate b,
+  #discuss b {
+    color: #efcc91;
+  }
+  .estate b {
+    margin-top: 95px;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h1,
+  h2,
+  h3 {
+    font:
+      400 clamp(46px, 5.5vw, 92px)/1.06 Fraunces,
+      Georgia;
+    letter-spacing: -0.04em;
+    margin: 21px 0;
+  }
+  i {
+    color: #efd09b;
+  }
+  p {
+    max-width: 550px;
+    margin: 1em 0;
+  }
+  .estate p {
+    font-size: 18px;
+    max-width: 515px;
+  }
+  .cta,
+  button {
+    display: inline-block;
+    border: 0;
+    background: #efce98;
+    color: #12342a;
+    padding: 16px 23px;
+    font: 800 14px Manrope;
+    border-radius: 4px;
+    margin: 15px 20px 0 0;
+    cursor: pointer;
+  }
+  .cta:hover,
+  button:hover {
+    background: #ffdfa9;
+  }
+  h2 {
+    font-size: clamp(36px, 4vw, 64px);
+  }
+  h3 {
+    font-size: 32px;
+  }
+  article {
+    align-items: stretch;
+    margin-top: 38px;
+  }
+  article div {
+    flex: 1;
+    border-top: 1px solid #ab925f;
+    padding: 26px 0;
+  }
+  article div + div {
+    margin-left: 4%;
+  }
+  section:nth-of-type(2) {
+    background: #e8ede4;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 7%;
+  }
+  summary {
+    padding: 20px 0;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  details {
+    border-bottom: 1px solid #b2bbae;
+  }
+  #discuss {
+    background: #0b3027;
+    color: #fff9e9;
+  }
+  input,
+  select {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    font: inherit;
+    border: 1px solid #fff5;
+    border-radius: 3px;
+    background: #fdf9ef;
+    color: #112e25;
+  }
+  label {
+    font-size: 14px;
+  }
+  form {
+    max-width: 850px;
+  }
+  @media (max-width: 1060px) {
+    .estate,
+    section,
+    #discuss {
+      padding: 48px 6%;
+    }
+    .estate {
+      padding-top: var(--nav);
+      background-position: 61% center;
+      box-shadow: inset 0 0 0 999px #031b174d;
+    }
+    .estate b {
+      margin-top: 80px;
+    }
+    article {
+      display: block;
+    }
+    article div + div {
+      margin: 0;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .estate p {
+      font-size: 16px;
+    }
+    .cta {
+      margin-bottom: 14px;
+    }
+  }
+
+  section a {
+    text-decoration: underline;
+  }
+  summary::after {
+    content: "+";
+    margin-left: 10px;
+  }
+  details[open] summary::after {
+    content: "−";
+  }
+  label {
+    min-width: 0;
+  }
+  button {
+    max-width: 100%;
+  }
+  @media (max-width: 660px) {
+    --estate-photo: url(/owner-estate-small.webp);
+  }
+}
+.propertyOwners .estate a[href="#models"] { display: inline-block; }
