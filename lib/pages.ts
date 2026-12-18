@@ -1,4 +1,10 @@
 export const pages = {
+  "/solutions": {
+    name: "Hotel Distribution & Guest Communication Automation | RevCraft",
+    description: "Explore channel manager setup, rate and inventory updates across OTAs, guest messaging and review automation for hotels and resorts.",
+    service: "Hotel distribution and guest communication automation",
+    breadcrumbs: [["Home", "/"], ["Solutions", "/solutions"]],
+  },
   "/for-owners": {
     name: "Resort Management, Leasing & Revenue Sharing | RevCraft",
     description: "Compare resort leasing and revenue sharing in Coorg, Wayanad and Ooty. Explore how RevCraft manages marketing, bookings, staffing and daily operations.",
@@ -15,7 +21,7 @@ export const pages = {
     ],
   },
   "/services/hotel-branding": {
-    name: "Hotel Branding for Resorts & Homestays in Coorg, Wayanad & Ooty",
+    name: "Hotel Branding & Resort Brand Identity | RevCraft",
     description:
       "Give guests a clear reason to remember your property. Brand positioning, logo direction, colours, typography and a guide for using them consistently.",
     service: "Hotel branding",
@@ -26,7 +32,7 @@ export const pages = {
     ],
   },
   "/services/digital-marketing-strategy": {
-    name: "Digital Marketing Strategy for Resorts in Coorg, Wayanad & Ooty",
+    name: "Digital Marketing Strategy for Hotels & Resorts | RevCraft",
     description:
       "Decide where to reach guests and how to spend your budget. A review of current channels, target guest cities, seasonal priorities and a campaign calendar.",
     service: "Digital marketing strategy",
@@ -37,7 +43,7 @@ export const pages = {
     ],
   },
   "/services/social-media-management": {
-    name: "Hotel Social Media Management in Coorg, Wayanad & Ooty",
+    name: "Social Media Management for Hotels & Resorts | RevCraft",
     description:
       "Plan Instagram and Facebook content for hotels in Coorg, Wayanad and Ooty. Turn guest questions into useful posts and track enquiries.",
     service: "Social media management",
@@ -48,7 +54,7 @@ export const pages = {
     ],
   },
   "/services/graphic-design": {
-    name: "Graphic Design for Hotel Offers in Coorg, Wayanad & Ooty",
+    name: "Hotel Graphic Design for Offers & Social Media | RevCraft",
     description:
       "Create a consistent look for your offers and guest materials. Offer creatives, brochures, story templates and digital banners in your brand colours.",
     service: "Graphic design",
@@ -59,7 +65,7 @@ export const pages = {
     ],
   },
   "/services/hotel-photography": {
-    name: "Hotel & Resort Photography in Coorg, Wayanad & Ooty",
+    name: "Hotel & Resort Photography for Booking Sites | RevCraft",
     description:
       "Show rooms, dining and views as guests will experience them. Shot planning and edited property images for booking sites, social media and your website.",
     service: "Hotel photography",
@@ -70,7 +76,7 @@ export const pages = {
     ],
   },
   "/services/revenue-management": {
-    name: "Hotel Revenue Management in Coorg, Wayanad & Ooty",
+    name: "Hotel Revenue Management & Room Pricing Services | RevCraft",
     description:
       "Plan room prices around occupancy, weekends and local demand. A rate calendar, review of upcoming availability and recommendations for low-demand dates.",
     service: "Revenue management",
@@ -81,7 +87,7 @@ export const pages = {
     ],
   },
   "/services/local-seo": {
-    name: "Local SEO for Hotels & Homestays in Coorg, Wayanad & Ooty",
+    name: "Local SEO for Hotels & Resorts on Google Maps | RevCraft",
     description:
       "Help travellers find your property on Google Search and Maps. Google Business Profile updates, destination keywords and search-friendly page improvements.",
     service: "Local SEO",
@@ -92,7 +98,7 @@ export const pages = {
     ],
   },
   "/services/review-management": {
-    name: "Hotel Review Management in Coorg, Wayanad & Ooty",
+    name: "Hotel Review Management & Guest Responses | RevCraft",
     description:
       "Respond to guest feedback and spot recurring issues. Review monitoring, AI-assisted response drafts and approval by your team.",
     service: "Review management",
@@ -103,7 +109,7 @@ export const pages = {
     ],
   },
   "/services/guest-messaging": {
-    name: "Hotel Guest Messaging & WhatsApp in Coorg, Wayanad & Ooty",
+    name: "Hotel Guest Messaging & WhatsApp Enquiries | RevCraft",
     description:
       "Keep guests informed from the first enquiry to checkout. Enquiry templates, pre-arrival reminders and post-stay feedback requests.",
     service: "Guest messaging",
@@ -114,7 +120,7 @@ export const pages = {
     ],
   },
   "/services/reels-video-editing": {
-    name: "Reels & Video Editing for Resorts in Coorg, Wayanad & Ooty",
+    name: "Instagram Reels & Video Editing for Resorts | RevCraft",
     description:
       "Turn your existing footage into short, shareable stories. Clip selection, editing, subtitles, music and vertical exports for social platforms.",
     service: "Reels & video editing",
@@ -126,9 +132,9 @@ export const pages = {
   },
 
   "/services/ai-generated-videos": {
-    name: "AI Video Creation for Hotels & Resorts in Coorg, Wayanad & Ooty",
+    name: "AI Video Creation for Hotels & Resort Campaigns | RevCraft",
     description:
-      "Watch a 15-second Wayanad resort reel and explore AI-assisted video production, voiceovers and captions for hotel campaigns.",
+      "Compare 15, 30 and 60 second Wayanad resort videos. See how RevCraft adapts a hotel campaign for social feeds and ads with narration and captions.",
     service: "AI content creation",
     breadcrumbs: [
       ["Home", "/"],
@@ -137,7 +143,7 @@ export const pages = {
     ],
   },
   "/services/resort-activity-videos": {
-    name: "On-Site Resort Video Production in Coorg, Wayanad & Ooty",
+    name: "On-Site Filming for Resort Activities | RevCraft",
     description:
       "Show your resort’s in-house activities with on-site filming and short videos for Instagram Reels, YouTube Shorts and hotel ads in Coorg, Wayanad and Ooty.",
     service: "On-Site Resort Videos",
@@ -168,7 +174,7 @@ export const pages = {
   },
 
   "/services/influencer-marketing": {
-    name: "Influencer Marketing for Hotels & Resorts in Coorg, Wayanad & Ooty",
+    name: "Hotel Influencer Marketing & Travel Creators | RevCraft",
     description:
       "Plan hotel influencer campaigns in Coorg, Wayanad and Ooty. Match travel creators to your guests, agree on content and track enquiries and stays.",
     service: "Influencer Marketing",
@@ -179,7 +185,7 @@ export const pages = {
     ],
   },
   "/services/trade-show-visits": {
-    name: "Travel Trade Show Visits for Resorts in Coorg, Wayanad & Ooty",
+    name: "Travel Trade Show Representation for Hotels | RevCraft",
     description:
       "Plan hotel trade show visits with RevCraft. Prepare rates, meet travel agents and tour operators, and follow up on group enquiries for your property.",
     service: "Trade Show Visits",
@@ -190,7 +196,7 @@ export const pages = {
     ],
   },
   "/services/performance-marketing": {
-    name: "Performance Marketing for Hotels in Coorg, Wayanad & Ooty",
+    name: "Hotel Performance Marketing & Booking Tracking | RevCraft",
     description:
       "Compare hotel ad spend with confirmed bookings. Track calls, WhatsApp enquiries and room revenue from Google and Meta campaigns by guest city.",
     service: "Performance Marketing",
@@ -240,7 +246,7 @@ export const pages = {
     ],
   },
   "/destinations/coorg": {
-    name: "Digital Marketing Agency for Hotels in Coorg | RevCraft",
+    name: "Hotel & Resort Marketing in Coorg (Kodagu) | RevCraft",
     description:
       "Hotel and resort digital marketing in Coorg. RevCraft helps Kodagu estate stays, homestays and resorts with local SEO, ads, direct bookings and OTA management.",
     service: "Digital marketing for Coorg resorts and estate stays",
@@ -261,7 +267,7 @@ export const pages = {
     ],
   },
   "/destinations/ooty": {
-    name: "Digital Marketing Agency for Hotels in Ooty | RevCraft",
+    name: "Hotel & Homestay Digital Marketing in Ooty | RevCraft",
     description:
       "Hotel and resort digital marketing in Ooty. RevCraft helps Nilgiris hotels, cottages and homestays with local SEO, ads, direct bookings and OTA management.",
     service: "Digital marketing for Ooty hotels and hill stays",
@@ -273,7 +279,7 @@ export const pages = {
     ],
   },
   "/destinations/wayanad": {
-    name: "Digital Marketing Agency for Hotels in Wayanad | RevCraft",
+    name: "Resort & Villa Digital Marketing in Wayanad | RevCraft",
     description:
       "Hotel and resort digital marketing in Wayanad. RevCraft helps pool villas, hotels and forest retreats with local SEO, ads, direct bookings and OTA management.",
     service: "Digital marketing for Wayanad resorts and villas",
@@ -295,12 +301,12 @@ export const pages = {
     headline: "Weekday bookings in Wayanad",
   },
   "/": {
-    name: "Hotel Digital Marketing in Coorg, Wayanad & Ooty | RevCraft",
+    name: "Hotel & Resort Marketing Agency in Coorg, Wayanad & Ooty | RevCraft",
     description:
       "Want more direct bookings? RevCraft helps hotels, resorts and homestays in Coorg, Wayanad and Ooty with branding, SEO, Google Ads, Meta ads and OTA management.",
   },
   "/services/channel-management": {
-    name: "Hotel Channel Management & Setup in Coorg, Wayanad & Ooty",
+    name: "Hotel Channel Manager Setup & Inventory Sync | RevCraft",
     description:
       "Connect your hotel’s room types, prices and availability across booking sites. RevCraft supports channel manager setup, rate mapping and inventory checks.",
     service: "Channel management",
@@ -311,7 +317,7 @@ export const pages = {
     ],
   },
   "/services/chatgpt-ads-for-hotels": {
-    name: "ChatGPT Ads Pilot for Hotels in Coorg, Wayanad & Ooty",
+    name: "ChatGPT Ads Pilot for Hotels & Resorts | RevCraft",
     description:
       "Explore a paid ChatGPT Ads pilot for your property. Review account eligibility, select a travel offer and measure enquiries and bookings from the campaign.",
     service: "ChatGPT Ads",
@@ -322,7 +328,7 @@ export const pages = {
     ],
   },
   "/services/google-ads-for-hotels": {
-    name: "Google Ads for Hotels & Resorts in Coorg, Wayanad & Ooty",
+    name: "Google Ads for Hotels & Direct Bookings | RevCraft",
     description:
       "Reach travellers looking for stays in Coorg, Wayanad and Ooty. Explore hotel search campaigns, direct booking pages and enquiry tracking by guest city.",
     service: "Google Ads",
@@ -333,7 +339,7 @@ export const pages = {
     ],
   },
   "/services/hotel-website-seo": {
-    name: "Hotel Website Design & SEO in Coorg, Wayanad & Ooty",
+    name: "Hotel Website Design & SEO for Direct Bookings | RevCraft",
     description:
       "Make rooms and packages easier to find and book. Explore local search, mobile hotel websites, direct booking engines and enquiry tracking with RevCraft.",
     service: "Hotel websites & SEO",
@@ -344,16 +350,16 @@ export const pages = {
     ],
   },
   "/services": {
-    name: "Hotel Advertising & Booking Services | RevCraft Hospitality",
+    name: "Hotel Marketing, Direct Bookings & OTA Services | RevCraft",
     description:
-      "Explore hotel influencer marketing, trade show visits, performance marketing, Google and Meta Ads, OTA management, channel management and SEO.",
+      "Compare 21 hotel marketing services, from local SEO and Google Ads to OTA management and room pricing. Request a review of your booking process.",
     breadcrumbs: [
       ["Home", "/"],
       ["Services", "/services"],
     ],
   },
   "/services/meta-ads-for-hotels": {
-    name: "Meta Ads for Hotels & Resorts in Coorg, Wayanad & Ooty",
+    name: "Facebook & Instagram Ads for Hotels and Resorts | RevCraft",
     description:
       "Plan Facebook and Instagram campaigns for hotels and resorts. Connect seasonal offers, property videos and WhatsApp enquiries to confirmed stays.",
     service: "Meta Ads",
@@ -364,7 +370,7 @@ export const pages = {
     ],
   },
   "/services/ota-management": {
-    name: "OTA Management for Hotels & Resorts in Coorg, Wayanad & Ooty",
+    name: "Hotel OTA Management for MakeMyTrip & Booking.com | RevCraft",
     description:
       "Keep your hotel listings accurate across Booking.com, MakeMyTrip, Agoda and other online travel agencies. Review room content, rate plans and promotions.",
     service: "OTA management",

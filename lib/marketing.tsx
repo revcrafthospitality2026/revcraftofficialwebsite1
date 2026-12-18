@@ -138,6 +138,23 @@ export function StructuredData({ path }: { path: Path }) {
       inLanguage: "en",
       isPartOf: { "@id": url + "#page" },
     });
+    for (const [seconds, title, summary] of [
+      [30, "A night away", "A short resort ad following the road to Wayanad and sunset by the pool."],
+      [60, "The wild ride", "An illustrated weekend ride via Kabini to Mystery Maze Resort and back through Sultan Bathery."],
+    ] as const) {
+      graph.push({
+        "@type": "VideoObject",
+        "@id": url + "#ride-" + seconds,
+        name: title + " | Wayanad resort film",
+        description: summary,
+        thumbnailUrl: absolute("/ride-" + seconds + ".webp"),
+        contentUrl: absolute("/ride-" + seconds + ".mp4"),
+        duration: "PT" + seconds + "S",
+        uploadDate: "2026-12-18",
+        inLanguage: "en",
+        isPartOf: { "@id": url + "#page" },
+      });
+    }
   }
   if ("breadcrumbs" in page)
     graph.push({

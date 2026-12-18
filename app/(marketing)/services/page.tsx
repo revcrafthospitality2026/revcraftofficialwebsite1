@@ -16,9 +16,9 @@ export default function Page() {
       <section className="wrap intro">
         <h1>Hotel marketing and booking services</h1>
         <p>
-          Choose a service based on where you lose bookings. A quiet enquiry
-          inbox calls for a different approach from a busy one full of requests
-          for sold-out dates.
+          Choose a service for your hotel or resort in Coorg, Wayanad or Ooty.
+          If you want one team to handle bookings, staffing and daily operations,
+          compare our{" "}<Link className="text-link" href="/for-owners#models">resort leasing and revenue sharing options</Link>.
         </p>
       </section>
       <ServicePicker />
@@ -26,6 +26,15 @@ export default function Page() {
         <div className="wrap">
           <h2>Where to start</h2>
           <div className="reading">
+            <h3>Most bookings come through travel sites</h3>
+            <p>
+              Compare what you keep from each channel. For a ₹5,000 room,
+              a 15% commission leaves ₹4,250. A direct booking with ₹400 in
+              advertising and payment costs leaves ₹4,600 before other expenses.
+              Use your own costs to decide when to invest in a{" "}
+              <Link href="/services/hotel-website-seo">direct booking website</Link>{" "}
+              and when to improve your <Link href="/services/ota-management">OTA listings</Link>.
+            </p>
             <h3>People find the hotel but leave before booking</h3>
             <p>
               Compare the room description, availability and price shown on your

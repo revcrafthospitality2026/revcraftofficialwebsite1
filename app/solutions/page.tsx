@@ -1,19 +1,16 @@
-import type { Metadata } from "next";
+import { metadataFor, StructuredData } from "@/lib/marketing";
 import PageIntro from "../components/PageIntro";
 import OTASection from "../components/OTASection";
 import ReviewWorkflow from "../components/ReviewWorkflow";
 import DashboardPreview from "../components/DashboardPreview";
 import { ContactActions } from "../components/ContactButtons";
 
-export const metadata: Metadata = {
-  title: "Hotel Distribution & Automation",
-  description:
-    "RevCraft's distribution and automation solutions — OTA management, channel manager operations, rate synchronization, and hospitality workflow automation.",
-};
+export const metadata = metadataFor("/solutions");
 
 export default function SolutionsPage() {
   return (
     <>
+      <StructuredData path="/solutions" />
       <PageIntro
         eyebrow="Solutions"
         title="Distribution and automation, working from one control point."

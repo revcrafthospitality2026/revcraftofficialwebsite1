@@ -54,7 +54,7 @@ export function HotelService({
             </svg>
             Talk on WhatsApp
           </WhatsApp>
-          <Link className="text-link" href="/contact">
+          <Link className="text-link" href={`/contact?service=${path.split("/")[2]}`}>
             Request a hotel audit
           </Link>
         </aside>

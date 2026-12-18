@@ -8,7 +8,7 @@ const bookingEnquiry =
   CONTACT.whatsapp +
   "?text=" +
   encodeURIComponent(
-    "Hi RevCraft, I’d like help getting more bookings for my property. Can we talk?",
+    "Hi RevCraft, I’d like a hotel marketing audit. Can you review how guests find my property and book directly?",
   );
 const path = "/";
 export const metadata = metadataFor(path);
@@ -33,7 +33,7 @@ export default function Page() {
           <div className="hero-content">
             <div className="eyebrow">RevCraft Hospitality</div>
             <h1>Hotel &amp; resort digital marketing<br/><em>in Coorg, Wayanad &amp; Ooty</em></h1>
-            <p>Get more direct bookings and reach guests on Google. Choose branding, SEO, Google Ads, Meta campaigns, influencer marketing, AI videos or OTA management for your property.</p>
+            <p>We help hotels, resorts and homestays turn Google searches into direct bookings. Our team manages your website, ads, room rates and listings on MakeMyTrip and Booking.com.</p>
             <div className="actions">
               <a
                 className="button gold"
@@ -44,7 +44,7 @@ export default function Page() {
                 <svg aria-hidden="true">
                   <use href="#whatsapp" />
                 </svg>
-                Chat on WhatsApp
+                Request a marketing audit
               </a>
               <a className="button outline" href="#choose-services">
                 Explore 21 services
@@ -183,7 +183,7 @@ export default function Page() {
               <svg aria-hidden="true">
                 <use href="#whatsapp" />
               </svg>
-              Chat on WhatsApp
+              Request a marketing audit
             </a>
           </div>
           <div className="questions">

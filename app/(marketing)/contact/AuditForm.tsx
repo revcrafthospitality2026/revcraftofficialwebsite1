@@ -1,16 +1,19 @@
 "use client";
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { CONTACT, HOTEL_MARKETING } from "@/lib/constants";
+import { CONTACT } from "@/lib/constants";
 import { MarketSelect, popular, regionOf } from "../GuestMarkets";
+import { services } from "../catalogue";
 import { useDraft } from "../Enquiries";
 
 const properties = ["Coorg", "Wayanad", "Ooty"];
 
 function Form({
+  interest = "",
   place = "",
   markets = [],
 }: {
+  interest?: string;
   place?: string;
   markets?: string[];
 }) {
@@ -120,17 +123,15 @@ function Form({
       </fieldset>
       <label>
         Where would you like help?
-        <select id="interest" name="interest">
+        <select
+          id="interest"
+          name="interest"
+          defaultValue={services.find((item) => item.slug === interest)?.name ?? "Hotel marketing audit"}
+        >
           <option>Hotel marketing audit</option>
-          {HOTEL_MARKETING.map((service) => (
-            <option key={service.id}>{service.title}</option>
+          {services.map((item) => (
+            <option key={item.slug}>{item.name}</option>
           ))}
-          <option>Google Ads</option>
-          <option>Meta Ads</option>
-          <option>ChatGPT Ads</option>
-          <option>OTA management</option>
-          <option>Channel management</option>
-          <option>Hotel websites &amp; SEO</option>
           <option>Guest reviews and messaging</option>
         </select>
       </label>
@@ -162,6 +163,7 @@ function PrefilledForm() {
   return (
     <Form
       key={query.toString()}
+      interest={query.get("service") ?? ""}
       place={query.get("destination") ?? ""}
       markets={query.getAll("market")}
     />
