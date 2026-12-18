@@ -2,20 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { CONTACT } from "@/lib/constants";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-const homepage = [
-  ["/", "Home"],
-  ["/services", "Services"],
-  ["/for-owners", "For Owners"],
-  ["/destinations", "Locations"],
-  ["/clients", "Our clients"],
-  ["/about", "About us"],
-  ["/careers", "Careers"],
-  ["/contact", "Contact"],
-];
-const inside = [
+const navigation = [
   ["/", "Home"],
   ["/services", "Services"],
   ["/for-owners", "For Owners"],
@@ -33,6 +22,22 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+
+  const returningHome = useRef(false);
+
+  function goHome() {
+    setOpen(false);
+    if (home) window.scrollTo({ top: 0, behavior: "instant" });
+    else returningHome.current = true;
+  }
+
+  // Reset after the new page mounts, without changing back/forward or anchor navigation.
+  useLayoutEffect(() => {
+    if (home && returningHome.current) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    returningHome.current = false;
+  }, [home, path]);
 
   useEffect(() => {
     function mark() {
@@ -80,7 +85,8 @@ export function Header() {
         <Link
           className="brand"
           href="/"
-          onClick={() => setOpen(false)}
+          scroll={false}
+          onNavigate={goHome}
           aria-label="RevCraft Hospitality home"
         >
           <svg aria-hidden="true">
@@ -91,7 +97,7 @@ export function Header() {
           </span>
         </Link>
         <nav aria-label="Main" id="nav">
-          {(home ? homepage : inside).map(([href, label]) => {
+          {navigation.map(([href, label]) => {
             const active =
               path === href ||
               path.startsWith(href + "/") ||
@@ -100,6 +106,8 @@ export function Header() {
               <Link
                 key={href}
                 href={href}
+                scroll={href !== "/"}
+                onNavigate={href === "/" ? goHome : undefined}
                 className={active ? "active" : undefined}
                 aria-current={path === href ? "page" : undefined}
                 onClick={() => setOpen(false)}
@@ -110,30 +118,16 @@ export function Header() {
           })}
         </nav>
         <div className="nav-actions">
-          {home ? (
-            <a
-              className="button outline contact direct-call"
-              href={CONTACT.phoneTel}
-              aria-label={"Call RevCraft on " + CONTACT.phoneDisplay}
-            >
-              <svg aria-hidden="true">
-                <use href="#phone" />
-              </svg>
-              <span>{CONTACT.phoneDisplay}</span>
-              <span>Call us</span>
-            </a>
-          ) : (
-            <Link
-              className="button outline contact"
-              href="/contact"
-              onClick={() => setOpen(false)}
-            >
-              <svg aria-hidden="true">
-                <use href="#phone" />
-              </svg>
-              Get in touch
-            </Link>
-          )}
+          <Link
+            className="button outline contact"
+            href="/contact"
+            onClick={() => setOpen(false)}
+          >
+            <svg aria-hidden="true">
+              <use href="#phone" />
+            </svg>
+            Get in touch
+          </Link>
           <button
             ref={toggle}
             id="toggle"
