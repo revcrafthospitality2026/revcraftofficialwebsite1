@@ -112,28 +112,47 @@
   inset: calc(var(--nav) + 1.1rem) 0 auto auto;
   display: flex;
   align-items: center;
-  padding: 0 .3rem 0 .85rem;
+  padding: 0 .3rem 0 0;
   min-height: 44px;
-  border: 1px solid #fffcf55c;
-  background: rgb(8 33 27 / 82%);
+  border: 1px solid #dcc28c80;
+  background: #0b2923f5;
+  box-shadow: 0 14px 38px #011b1640;
+  backdrop-filter: blur(14px);
+  z-index: 4;
   color: #fffdf7;
   border-radius: 2rem;
   font: 600 .875rem/1.4 Manrope,sans-serif;
 }
 .weather-place, .weather-status {display:flex; align-items:center; gap:.42rem;}
-.weather-place {position:relative;}
-.weather-place select {
-  appearance: none;
-  border:0;
-  color: inherit;
-  background: transparent;
-  font:inherit;
-  cursor:pointer;
-  min-height:42px;
-  padding:0 1.3rem 0 0;
+.weather-picker button {
+  display:flex; align-items:center; gap:9px; color:inherit; background:transparent;
+  border:0; font:inherit; cursor:pointer; text-align:left;
 }
-.weather-place option {color:var(--pine); background:var(--mist);}
-.weather-place svg {pointer-events:none;position:absolute;right:0;width:1em;}
+.weather-picker button:focus-visible {outline:2px solid #eac585;outline-offset:2px;}
+.weather-place {min-height:48px; padding:0 0 0 16px; border-radius:28px;}
+.weather-picker svg {width:19px;height:19px;color:#e5c486;stroke-width:1.7;}
+.weather-place svg:last-child {width:15px;}
+.weather-place[aria-expanded=true] svg:last-child {transform:rotate(180deg);}
+#weather-choices {
+  position:absolute; top:calc(100% + 10px); right:0;
+  width:max(100%,275px); max-width:88vw; padding:9px;
+  background:#0b2923f5; border:1px solid #dcc28c80; border-radius:20px;
+  box-shadow:0 14px 38px #011b1640; backdrop-filter:blur(14px);
+  max-height:55svh; overflow-y:auto;
+}
+#weather-choices small {
+  display:block; padding:9px 12px 12px; font-size:10px; font-weight:700;
+  letter-spacing:2px; color:#e2c48b; text-transform:uppercase;
+}
+#weather-choices button {width:100%;padding:10px 12px;gap:13px;border-radius:12px;font-size:15px;}
+#weather-choices button:hover {background:#ffffff0f;}
+#weather-choices button[aria-pressed=true] {background:#dfc28d21;color:#f8da9e;}
+#weather-choices svg {margin-left:auto;}
+.weather-thumb {width:48px;height:48px;border:1px solid #d4ba8677;border-radius:50%;background:75% center / cover no-repeat;}
+.weather-state {display:block;font-size:12px;font-weight:500;color:#c4d2cb;margin-top:2px;}
+@media (prefers-reduced-motion:no-preference) {
+  .weather-place svg:last-child {transition:transform .2s;}
+}
 .weather-status {padding-left:.75rem;margin-left:.75rem;border-left:1px solid #fffcf552;}
 .weather-status svg {color:var(--gold);width:1.35em;height:1.35em;}
 .weather-status strong {font-weight:700;white-space:nowrap;}
@@ -156,7 +175,7 @@
 @media(max-width:760px) {
  .hero-inner {padding-top:calc(var(--nav) + 5.2rem);}
  .live-weather {top:calc(var(--nav) + .85rem);font-size:.817rem;min-height:40px;}
- .weather-place select {min-height:40px;}
+ .weather-place {min-height:44px;gap:6px;padding-left:12px;}
 }
 
 .market-picker {

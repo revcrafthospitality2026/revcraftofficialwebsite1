@@ -1,7 +1,15 @@
 "use client";
 import { heroScene, places } from "@/lib/heroWeather";
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import {
+  MapPin,
+  Check,
   ChevronDown,
   Cloud,
   CloudFog,
@@ -120,6 +128,120 @@ function Reading({
     </span>
   );
 }
+const destinations = [
+  { ...places.coorg, state: "Karnataka" },
+  { ...places.wayanad, state: "Kerala" },
+  { ...places.ooty, state: "Tamil Nadu" },
+];
+
+function LocationPicker({
+  place,
+  onChange,
+}: {
+  place: string;
+  onChange: (name: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function outside(e: PointerEvent) {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open]);
+  function close() {
+    setOpen(false);
+    trigger.current?.focus();
+  }
+  return (
+    <div
+      className="weather-picker"
+      ref={root}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          e.preventDefault();
+          close();
+          return;
+        }
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        e.preventDefault();
+        setOpen(true);
+        const step = e.key === "ArrowDown" ? 1 : -1;
+        requestAnimationFrame(() => {
+          const items = Array.from(
+            list.current?.querySelectorAll("button") ?? [],
+          );
+          if (!items.length) return;
+          const i = items.findIndex((el) => el === document.activeElement);
+          items[
+            i < 0
+              ? step === 1
+                ? 0
+                : items.length - 1
+              : (i + step + items.length) % items.length
+          ].focus();
+        });
+      }}
+    >
+      <button
+        type="button"
+        className="weather-place"
+        ref={trigger}
+        aria-label={"Weather location, " + place}
+        aria-expanded={open}
+        aria-controls="weather-choices"
+        onClick={(e) => {
+          e.currentTarget.focus();
+          setOpen((v) => !v);
+        }}
+      >
+        <MapPin aria-hidden="true" />
+        {place}
+        <ChevronDown aria-hidden="true" />
+      </button>
+      <div
+        hidden={!open}
+        id="weather-choices"
+        role="group"
+        aria-label="Choose location"
+        ref={list}
+      >
+        <small>Choose location</small>
+        {destinations.map(({ name, state }) => (
+          <button
+            type="button"
+            key={name}
+            aria-pressed={name === place}
+            onClick={() => {
+              onChange(name);
+              close();
+            }}
+          >
+            <span
+              className="weather-thumb"
+              aria-hidden="true"
+              style={{
+                backgroundImage: "url(/" + name.toLowerCase() + "-day.webp)",
+              }}
+            />
+            <span>
+              {name}
+              <span className="weather-state">{state}</span>
+            </span>
+            {name === place && <Check aria-hidden="true" />}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 export function LiveWeather({ children }: { children: ReactNode }) {
   const [showSource, setShowSource] = useState(false);
   const [place, setPlace] = useState("Wayanad");
@@ -158,18 +280,7 @@ export function LiveWeather({ children }: { children: ReactNode }) {
           aria-label="Local weather"
           data-place={place}
         >
-          <label className="weather-place">
-            <select
-              aria-label="Weather location"
-              value={place}
-              onChange={(e) => setPlace(e.target.value)}
-            >
-              <option>Coorg</option>
-              <option>Wayanad</option>
-              <option>Ooty</option>
-            </select>
-            <ChevronDown aria-hidden="true" />
-          </label>
+          <LocationPicker place={place} onChange={setPlace} />
           <span role="status">
             <Reading data={data} night={now ? scene.night : !!data?.night} />
           </span>
