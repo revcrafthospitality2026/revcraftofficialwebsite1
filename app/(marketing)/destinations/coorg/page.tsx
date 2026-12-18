@@ -15,7 +15,7 @@ export default function Page() {
         <span aria-current="page">Coorg</span>
       </nav>
       <section className="wrap intro">
-        <h1>Digital marketing for Coorg resorts and estate stays</h1>
+        <h1>Digital marketing for hotels and resorts in Coorg</h1>
         <p>
           A guest looking for a Coorg stay might want a working coffee estate
           near Virajpet or a family room in Madikeri. We make the location,
@@ -39,6 +39,10 @@ export default function Page() {
             and each connected OTA.
           </p>
 
+          <h2>How we promote Kodagu estate stays, homestays and resorts</h2><p>For a coffee estate near Virajpet or Gonikoppal, show how guests reach the final turn and what the estate walk includes. For a Madikeri or Kushalnagar property, lead with the room layout and travel time to the places guests ask about.</p>
+          <h2>Questions from Coorg property owners</h2>
+          <h3>How can we fill monsoon weekdays without cutting weekend rates?</h3><p>Offer a two-night weekday stay with an indoor coffee tasting if your team can host it. Limit the offer to open dates and track the room revenue left after hosting costs.</p><h3>Can we sell the whole bungalow as well as single rooms?</h3><p>Yes, if your booking setup supports linked inventory. Test a whole-house reservation and a cancellation before advertising both options.</p>
+          <p><Link className="text-link" href="/guides/coorg-resort-bookings">Read the Coorg marketing guide →</Link></p>
           <div className="related">
             <h2>Related services</h2>
             <Link href="/services/meta-ads-for-hotels">Meta Ads</Link>

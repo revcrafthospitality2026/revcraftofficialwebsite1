@@ -31,15 +31,9 @@ export default function Page() {
 
       <LiveWeather>
           <div className="hero-content">
-            <div className="eyebrow">Coorg · Wayanad · Ooty</div>
-            <h1>
-              More bookings for
-              <br /> <em>your hotel or resort.</em>
-            </h1>
-            <p>
-              From branding and resort films to Google Ads, Meta campaigns and
-              booking site management, choose the services your property needs.
-            </p>
+            <div className="eyebrow">RevCraft Hospitality</div>
+            <h1>Hotel &amp; resort digital marketing<br/><em>in Coorg, Wayanad &amp; Ooty</em></h1>
+            <p>Get more direct bookings and reach guests on Google. Choose branding, SEO, Google Ads, Meta campaigns, influencer marketing, AI videos or OTA management for your property.</p>
             <div className="actions">
               <a
                 className="button gold"
@@ -167,6 +161,14 @@ export default function Page() {
         </div>
       </section>
       <CampaignPlanner />
+      <section className="regions"><div className="wrap">
+          <h2>Marketing advice for your property</h2>
+          <div className="region-links">
+          <Link href="/destinations/coorg">Coorg hotels and estate stays</Link>
+          <Link href="/destinations/wayanad">Wayanad resorts and villas</Link>
+          <Link href="/destinations/ooty">Ooty hotels and homestays</Link>
+          <Link href="/guides">All owner guides →</Link>
+          </div></div></section>
       <section className="section owner-questions" id="questions">
         <div className="wrap split">
           <div>

@@ -6,13 +6,31 @@ import { SITE_URL } from "./site.mjs";
 
 type Path = keyof typeof pages;
 const absolute = (path: string) => new URL(path, SITE_URL).href;
-const image = {
-  url: absolute("/wayanad.webp"),
-  alt: "Illustration of a Wayanad hillside resort at sunset",
-};
+function preview(path: Path) {
+  if (path === "/services/ai-generated-videos")
+    return {
+      url: absolute("/forest-ride.webp"),
+      alt: "Illustrated tiger on the cover of a Wayanad resort reel",
+    };
+  if (path.includes("ooty"))
+    return {
+      url: absolute("/ooty.webp"),
+      alt: "Illustration of an Ooty cottage above tea gardens",
+    };
+  if (path.includes("coorg"))
+    return {
+      url: absolute("/coorg.webp"),
+      alt: "Illustration of a Coorg coffee estate bungalow",
+    };
+  return {
+    url: absolute("/wayanad.webp"),
+    alt: "Illustration of a Wayanad hillside resort at sunset",
+  };
+}
 
 export function metadataFor(path: Path): Metadata {
   const page = pages[path];
+  const image = preview(path);
   const title = page.name;
   const description = page.description;
   const url = absolute(path);
@@ -53,6 +71,7 @@ const areaServed = [
 
 export function StructuredData({ path }: { path: Path }) {
   const page = pages[path];
+  const image = preview(path);
   const url = absolute(path);
   const graph: Record<string, unknown>[] = [
     {
@@ -100,6 +119,21 @@ export function StructuredData({ path }: { path: Path }) {
       areaServed:
         "area" in page ? { "@type": "Place", name: page.area } : areaServed,
     });
+  if (path === "/services/ai-generated-videos") {
+    graph.push({
+      "@type": "VideoObject",
+      "@id": url + "#reel",
+      name: "Spot the tiger | Wayanad resort reel",
+      description:
+        "An illustrated weekend ride via Kabini to Mystery Maze Resort and back through Sultan Bathery. Independent animation concept.",
+      thumbnailUrl: image.url,
+      contentUrl: absolute("/forest-ride.mp4"),
+      duration: "PT15S",
+      uploadDate: "2026-12-18",
+      inLanguage: "en",
+      isPartOf: { "@id": url + "#page" },
+    });
+  }
   if ("breadcrumbs" in page)
     graph.push({
       "@type": "BreadcrumbList",

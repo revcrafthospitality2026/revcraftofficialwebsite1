@@ -15,7 +15,7 @@ export default function Page() {
         <span aria-current="page">Wayanad</span>
       </nav>
       <section className="wrap intro">
-        <h1>Digital marketing for Wayanad resorts and villas</h1>
+        <h1>Digital marketing for hotels and resorts in Wayanad</h1>
         <p>
           A private pool, a quiet view and a convenient base near Kalpetta are
           different reasons to book Wayanad. We match the offer in each campaign
@@ -40,6 +40,10 @@ export default function Page() {
           <Link href="/guides/wayanad-resort-marketing">
             Read the Wayanad weekday booking guide
           </Link>
+          <h2>How we promote pool villas, hotels and forest retreats</h2><p>Give Kalpetta and Sultan Bathery guests a clear arrival plan. For villas around Vythiri or Meppadi, show the pool entrance from the room. In Mananthavady, explain the drive to your property using a verified map pin.</p>
+          <h2>Questions from Wayanad property owners</h2>
+          <h3>How can we attract direct villa bookings?</h3><p>Show the exact villa category in the ad and open its availability page on tap. Give the same occupancy, pool access and meal details in the WhatsApp reply.</p><h3>What should we promote during rainy weeks?</h3><p>Lead with amenities guests can use in wet weather. Confirm access with the property team before featuring an excursion and offer an indoor alternative.</p>
+          <p><Link className="text-link" href="/guides/wayanad-direct-bookings">Read the Wayanad marketing guide →</Link></p>
           <div className="related">
             <h2>Related services</h2>
             <Link href="/services/google-ads-for-hotels">Google Ads</Link>

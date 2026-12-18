@@ -9,6 +9,14 @@ export default function Page() {
       intro="Turn approved room photos and offers into AI-assisted social posts, captions and short videos for Instagram Reels, YouTube Shorts and paid ads."
       prompt="Share the offer you want to promote, the dates it applies to and the photos you have available."
     >
+      <h3 id="reel">Watch a 15-second Wayanad resort reel</h3>
+      <p>In this animated concept for Mystery Maze Resort &amp; Spa, a tiger hidden in the leaves introduces a weekend ride via Kabini, with a return through Sultan Bathery.</p>
+      <figure style={{margin:"1.5rem 0"}}>
+        <video aria-label="Spot the tiger, illustrated Wayanad resort reel" controls playsInline preload="none" width="432" height="768" poster="/forest-ride.webp" style={{width:"min(100%, 320px)",height:"auto",borderRadius:16}} src="/forest-ride.mp4">
+          <track kind="captions" srcLang="en" label="English" src="/forest-ride.vtt"/>
+        </video>
+        <figcaption>Independent portfolio concept. The property and animals are illustrations. Wildlife sightings are never guaranteed.</figcaption>
+      </figure>
       <h3>Choose one reason to book</h3>
       <p>
         For a midweek offer in Coorg, we might open with your cottage view, show

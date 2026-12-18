@@ -1,12 +1,17 @@
 export const pages = {
   "/careers": {
     name: "Careers in Hotel Marketing | RevCraft Hospitality",
-    description: "Explore branding, digital marketing and hotel distribution at RevCraft Hospitality. Learn how to send your CV or portfolio for a career enquiry.",
-    breadcrumbs: [["Home", "/"], ["Careers", "/careers"]],
+    description:
+      "Explore branding, digital marketing and hotel distribution at RevCraft Hospitality. Learn how to send your CV or portfolio for a career enquiry.",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Careers", "/careers"],
+    ],
   },
   "/services/hotel-branding": {
-    name: "Hotel Branding for Resorts & Independent Hotels | RevCraft",
-    description: "Give guests a clear reason to remember your property. Brand positioning, logo direction, colours, typography and a guide for using them consistently.",
+    name: "Hotel Branding for Resorts & Homestays in Coorg, Wayanad & Ooty",
+    description:
+      "Give guests a clear reason to remember your property. Brand positioning, logo direction, colours, typography and a guide for using them consistently.",
     service: "Hotel branding",
     breadcrumbs: [
       ["Home", "/"],
@@ -15,8 +20,9 @@ export const pages = {
     ],
   },
   "/services/digital-marketing-strategy": {
-    name: "Digital marketing strategy for Hotels & Resorts | RevCraft",
-    description: "Decide where to reach guests and how to spend your budget. A review of current channels, target guest cities, seasonal priorities and a campaign calendar.",
+    name: "Digital Marketing Strategy for Resorts in Coorg, Wayanad & Ooty",
+    description:
+      "Decide where to reach guests and how to spend your budget. A review of current channels, target guest cities, seasonal priorities and a campaign calendar.",
     service: "Digital marketing strategy",
     breadcrumbs: [
       ["Home", "/"],
@@ -25,8 +31,9 @@ export const pages = {
     ],
   },
   "/services/social-media-management": {
-    name: "Social media management for Hotels & Resorts | RevCraft",
-    description: "Keep your Instagram and Facebook pages active throughout the season. A publishing calendar, post scheduling, community replies and monthly performance updates.",
+    name: "Hotel Social Media Management in Coorg, Wayanad & Ooty",
+    description:
+      "Plan Instagram and Facebook content for hotels in Coorg, Wayanad and Ooty. Turn guest questions into useful posts and track enquiries.",
     service: "Social media management",
     breadcrumbs: [
       ["Home", "/"],
@@ -35,8 +42,9 @@ export const pages = {
     ],
   },
   "/services/graphic-design": {
-    name: "Graphic design for Hotels & Resorts | RevCraft",
-    description: "Create a consistent look for your offers and guest materials. Offer creatives, brochures, story templates and digital banners in your brand colours.",
+    name: "Graphic Design for Hotel Offers in Coorg, Wayanad & Ooty",
+    description:
+      "Create a consistent look for your offers and guest materials. Offer creatives, brochures, story templates and digital banners in your brand colours.",
     service: "Graphic design",
     breadcrumbs: [
       ["Home", "/"],
@@ -45,8 +53,9 @@ export const pages = {
     ],
   },
   "/services/hotel-photography": {
-    name: "Hotel photography for Hotels & Resorts | RevCraft",
-    description: "Show rooms, dining and views as guests will experience them. Shot planning and edited property images for booking sites, social media and your website.",
+    name: "Hotel & Resort Photography in Coorg, Wayanad & Ooty",
+    description:
+      "Show rooms, dining and views as guests will experience them. Shot planning and edited property images for booking sites, social media and your website.",
     service: "Hotel photography",
     breadcrumbs: [
       ["Home", "/"],
@@ -55,8 +64,9 @@ export const pages = {
     ],
   },
   "/services/revenue-management": {
-    name: "Revenue management for Hotels & Resorts | RevCraft",
-    description: "Plan room prices around occupancy, weekends and local demand. A rate calendar, review of upcoming availability and recommendations for low-demand dates.",
+    name: "Hotel Revenue Management in Coorg, Wayanad & Ooty",
+    description:
+      "Plan room prices around occupancy, weekends and local demand. A rate calendar, review of upcoming availability and recommendations for low-demand dates.",
     service: "Revenue management",
     breadcrumbs: [
       ["Home", "/"],
@@ -65,8 +75,9 @@ export const pages = {
     ],
   },
   "/services/local-seo": {
-    name: "Local SEO for Hotels & Resorts | RevCraft",
-    description: "Help travellers find your property on Google Search and Maps. Google Business Profile updates, destination keywords and search-friendly page improvements.",
+    name: "Local SEO for Hotels & Homestays in Coorg, Wayanad & Ooty",
+    description:
+      "Help travellers find your property on Google Search and Maps. Google Business Profile updates, destination keywords and search-friendly page improvements.",
     service: "Local SEO",
     breadcrumbs: [
       ["Home", "/"],
@@ -75,8 +86,9 @@ export const pages = {
     ],
   },
   "/services/review-management": {
-    name: "Review management for Hotels & Resorts | RevCraft",
-    description: "Respond to guest feedback and spot recurring issues. Review monitoring, AI-assisted response drafts and approval by your team.",
+    name: "Hotel Review Management in Coorg, Wayanad & Ooty",
+    description:
+      "Respond to guest feedback and spot recurring issues. Review monitoring, AI-assisted response drafts and approval by your team.",
     service: "Review management",
     breadcrumbs: [
       ["Home", "/"],
@@ -85,8 +97,9 @@ export const pages = {
     ],
   },
   "/services/guest-messaging": {
-    name: "Guest messaging for Hotels & Resorts | RevCraft",
-    description: "Keep guests informed from the first enquiry to checkout. Enquiry templates, pre-arrival reminders and post-stay feedback requests.",
+    name: "Hotel Guest Messaging & WhatsApp in Coorg, Wayanad & Ooty",
+    description:
+      "Keep guests informed from the first enquiry to checkout. Enquiry templates, pre-arrival reminders and post-stay feedback requests.",
     service: "Guest messaging",
     breadcrumbs: [
       ["Home", "/"],
@@ -95,8 +108,9 @@ export const pages = {
     ],
   },
   "/services/reels-video-editing": {
-    name: "Reels & video editing for Hotels & Resorts | RevCraft",
-    description: "Turn your existing footage into short, shareable stories. Clip selection, editing, subtitles, music and vertical exports for social platforms.",
+    name: "Reels & Video Editing for Resorts in Coorg, Wayanad & Ooty",
+    description:
+      "Turn your existing footage into short, shareable stories. Clip selection, editing, subtitles, music and vertical exports for social platforms.",
     service: "Reels & video editing",
     breadcrumbs: [
       ["Home", "/"],
@@ -106,9 +120,9 @@ export const pages = {
   },
 
   "/services/ai-generated-videos": {
-    name: "AI Content Creation & Videos for Hotels | RevCraft",
+    name: "AI Video Creation for Hotels & Resorts in Coorg, Wayanad & Ooty",
     description:
-      "Create AI-generated videos for your hotel or resort using approved property photos, seasonal offers, voiceovers and captions for social media and ads.",
+      "Watch a 15-second Wayanad resort reel and explore AI-assisted video production, voiceovers and captions for hotel campaigns.",
     service: "AI content creation",
     breadcrumbs: [
       ["Home", "/"],
@@ -117,7 +131,7 @@ export const pages = {
     ],
   },
   "/services/resort-activity-videos": {
-    name: "Resort Activity Videos & On-Site Filming | RevCraft",
+    name: "On-Site Resort Video Production in Coorg, Wayanad & Ooty",
     description:
       "Show your resort’s in-house activities with on-site filming and short videos for Instagram Reels, YouTube Shorts and hotel ads in Coorg, Wayanad and Ooty.",
     service: "On-Site Resort Videos",
@@ -148,7 +162,7 @@ export const pages = {
   },
 
   "/services/influencer-marketing": {
-    name: "Influencer Marketing for Hotels | RevCraft",
+    name: "Influencer Marketing for Hotels & Resorts in Coorg, Wayanad & Ooty",
     description:
       "Plan hotel influencer campaigns in Coorg, Wayanad and Ooty. Match travel creators to your guests, agree on content and track enquiries and stays.",
     service: "Influencer Marketing",
@@ -159,7 +173,7 @@ export const pages = {
     ],
   },
   "/services/trade-show-visits": {
-    name: "Trade Show Visits for Hotels | RevCraft",
+    name: "Travel Trade Show Visits for Resorts in Coorg, Wayanad & Ooty",
     description:
       "Plan hotel trade show visits with RevCraft. Prepare rates, meet travel agents and tour operators, and follow up on group enquiries for your property.",
     service: "Trade Show Visits",
@@ -170,7 +184,7 @@ export const pages = {
     ],
   },
   "/services/performance-marketing": {
-    name: "Performance Marketing for Hotels | RevCraft",
+    name: "Performance Marketing for Hotels in Coorg, Wayanad & Ooty",
     description:
       "Compare hotel ad spend with confirmed bookings. Track calls, WhatsApp enquiries and room revenue from Google and Meta campaigns by guest city.",
     service: "Performance Marketing",
@@ -220,9 +234,9 @@ export const pages = {
     ],
   },
   "/destinations/coorg": {
-    name: "Coorg Hotel Marketing & OTA Management | RevCraft",
+    name: "Digital Marketing Agency for Hotels in Coorg | RevCraft",
     description:
-      "Marketing for resorts, estate stays and homestays in Coorg, Karnataka. Explore ad campaigns for guests from Bengaluru, Hyderabad and Chennai.",
+      "Hotel and resort digital marketing in Coorg. RevCraft helps Kodagu estate stays, homestays and resorts with local SEO, ads, direct bookings and OTA management.",
     service: "Digital marketing for Coorg resorts and estate stays",
     area: "Coorg, Karnataka",
     breadcrumbs: [
@@ -241,9 +255,9 @@ export const pages = {
     ],
   },
   "/destinations/ooty": {
-    name: "Ooty Hotel Marketing & Channel Management | RevCraft",
+    name: "Digital Marketing Agency for Hotels in Ooty | RevCraft",
     description:
-      "Reach Bengaluru, Hyderabad and Chennai travellers with Ooty hotel campaigns. Market family rooms, hill stays and weekday offers across direct and OTA channels.",
+      "Hotel and resort digital marketing in Ooty. RevCraft helps Nilgiris hotels, cottages and homestays with local SEO, ads, direct bookings and OTA management.",
     service: "Digital marketing for Ooty hotels and hill stays",
     area: "Ooty, Tamil Nadu",
     breadcrumbs: [
@@ -253,9 +267,9 @@ export const pages = {
     ],
   },
   "/destinations/wayanad": {
-    name: "Wayanad Resort Marketing & OTA Management | RevCraft",
+    name: "Digital Marketing Agency for Hotels in Wayanad | RevCraft",
     description:
-      "Promote Wayanad pool villas, cottages and resorts with Google Ads, Meta Ads and accurate booking listings for Bengaluru, Hyderabad and Chennai travellers.",
+      "Hotel and resort digital marketing in Wayanad. RevCraft helps pool villas, hotels and forest retreats with local SEO, ads, direct bookings and OTA management.",
     service: "Digital marketing for Wayanad resorts and villas",
     area: "Wayanad, Kerala",
     breadcrumbs: [
@@ -275,12 +289,12 @@ export const pages = {
     headline: "Weekday bookings in Wayanad",
   },
   "/": {
-    name: "Hotel Marketing in Coorg, Wayanad & Ooty | RevCraft",
+    name: "Hotel Digital Marketing in Coorg, Wayanad & Ooty | RevCraft",
     description:
-      "Explore hotel branding, digital marketing, video production, Google Ads and OTA management for resorts in Coorg, Wayanad and Ooty. Choose services individually.",
+      "Want more direct bookings? RevCraft helps hotels, resorts and homestays in Coorg, Wayanad and Ooty with branding, SEO, Google Ads, Meta ads and OTA management.",
   },
   "/services/channel-management": {
-    name: "Hotel Channel Manager Setup & Support | RevCraft",
+    name: "Hotel Channel Management & Setup in Coorg, Wayanad & Ooty",
     description:
       "Connect your hotel’s room types, prices and availability across booking sites. RevCraft supports channel manager setup, rate mapping and inventory checks.",
     service: "Channel management",
@@ -291,7 +305,7 @@ export const pages = {
     ],
   },
   "/services/chatgpt-ads-for-hotels": {
-    name: "ChatGPT Ads for Hotels & Resorts | RevCraft Hospitality",
+    name: "ChatGPT Ads Pilot for Hotels in Coorg, Wayanad & Ooty",
     description:
       "Explore a paid ChatGPT Ads pilot for your property. Review account eligibility, select a travel offer and measure enquiries and bookings from the campaign.",
     service: "ChatGPT Ads",
@@ -302,7 +316,7 @@ export const pages = {
     ],
   },
   "/services/google-ads-for-hotels": {
-    name: "Google Ads for Hotels in Coorg, Wayanad & Ooty | RevCraft",
+    name: "Google Ads for Hotels & Resorts in Coorg, Wayanad & Ooty",
     description:
       "Reach travellers looking for stays in Coorg, Wayanad and Ooty. Explore hotel search campaigns, direct booking pages and enquiry tracking by guest city.",
     service: "Google Ads",
@@ -313,7 +327,7 @@ export const pages = {
     ],
   },
   "/services/hotel-website-seo": {
-    name: "Hotel Websites & SEO for Coorg, Wayanad and Ooty | RevCraft",
+    name: "Hotel Website Design & SEO in Coorg, Wayanad & Ooty",
     description:
       "Make rooms and packages easier to find and book. Explore local search, mobile hotel websites, direct booking engines and enquiry tracking with RevCraft.",
     service: "Hotel websites & SEO",
@@ -333,7 +347,7 @@ export const pages = {
     ],
   },
   "/services/meta-ads-for-hotels": {
-    name: "Meta Ads for Hotels | Instagram & Facebook | RevCraft",
+    name: "Meta Ads for Hotels & Resorts in Coorg, Wayanad & Ooty",
     description:
       "Plan Facebook and Instagram campaigns for hotels and resorts. Connect seasonal offers, property videos and WhatsApp enquiries to confirmed stays.",
     service: "Meta Ads",
@@ -344,7 +358,7 @@ export const pages = {
     ],
   },
   "/services/ota-management": {
-    name: "Hotel OTA Management in Coorg, Wayanad & Ooty | RevCraft",
+    name: "OTA Management for Hotels & Resorts in Coorg, Wayanad & Ooty",
     description:
       "Keep your hotel listings accurate across Booking.com, MakeMyTrip, Agoda and other online travel agencies. Review room content, rate plans and promotions.",
     service: "OTA management",
@@ -353,5 +367,120 @@ export const pages = {
       ["Services", "/services"],
       ["OTA management", "/services/ota-management"],
     ],
+  },
+  "/guides": {
+    name: "Hotel Marketing Guides for Coorg, Wayanad & Ooty | RevCraft",
+    description:
+      "Practical advice for hotel owners on direct bookings, OTA listings, advertising, resort videos and weekday occupancy in Coorg, Wayanad and Ooty.",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Owner guides", "/guides"],
+    ],
+  },
+  "/guides/coorg-resort-bookings": {
+    name: "How to increase resort bookings in Coorg | RevCraft",
+    description:
+      "A couple searching for a cottage and a group looking for an entire estate need different information. Give each a clear booking path.",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Owner guides", "/guides"],
+      [
+        "How to increase resort bookings in Coorg",
+        "/guides/coorg-resort-bookings",
+      ],
+    ],
+    headline: "How to increase resort bookings in Coorg",
+  },
+  "/guides/wayanad-direct-bookings": {
+    name: "How Wayanad resorts can win direct bookings | RevCraft",
+    description:
+      "Follow a traveller from a pool villa ad to a confirmed reservation. Look for the point where they have to ask the same question twice.",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Owner guides", "/guides"],
+      [
+        "How Wayanad resorts can win direct bookings",
+        "/guides/wayanad-direct-bookings",
+      ],
+    ],
+    headline: "How Wayanad resorts can win direct bookings",
+  },
+  "/guides/ooty-hotel-marketing": {
+    name: "A digital marketing plan for Ooty hotels | RevCraft",
+    description:
+      "Plan separate campaigns for families comparing school holiday stays and couples considering quieter weekdays in the Nilgiris.",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Owner guides", "/guides"],
+      [
+        "A digital marketing plan for Ooty hotels",
+        "/guides/ooty-hotel-marketing",
+      ],
+    ],
+    headline: "A digital marketing plan for Ooty hotels",
+  },
+  "/guides/ota-commission": {
+    name: "How to manage OTA costs and grow direct sales | RevCraft",
+    description:
+      "A direct sale still has a cost. Compare what the property keeps from each booking before moving a budget away from online travel agencies.",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Owner guides", "/guides"],
+      [
+        "How to manage OTA costs and grow direct sales",
+        "/guides/ota-commission",
+      ],
+    ],
+    headline: "How to manage OTA costs and grow direct sales",
+  },
+  "/guides/google-vs-meta": {
+    name: "Google Ads or Meta ads for your resort? | RevCraft",
+    description:
+      "Choose a channel by the question your guest is asking. A villa search and a weekend idea on Instagram are different starting points.",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Owner guides", "/guides"],
+      ["Google Ads or Meta ads for your resort?", "/guides/google-vs-meta"],
+    ],
+    headline: "Google Ads or Meta ads for your resort?",
+  },
+  "/guides/ota-listings": {
+    name: "Improving MakeMyTrip and Booking.com listings | RevCraft",
+    description:
+      "When a room gets views but few reservations, work through the guest’s decision before offering another discount.",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Owner guides", "/guides"],
+      ["Improving MakeMyTrip and Booking.com listings", "/guides/ota-listings"],
+    ],
+    headline: "Improving MakeMyTrip and Booking.com listings",
+  },
+  "/guides/weekday-occupancy": {
+    name: "How to fill weekday rooms without discounting weekends | RevCraft",
+    description:
+      "Use your reservation calendar to find a repeatable gap. Start with one room type and two comparable weeks.",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Owner guides", "/guides"],
+      [
+        "How to fill weekday rooms without discounting weekends",
+        "/guides/weekday-occupancy",
+      ],
+    ],
+    headline: "How to fill weekday rooms without discounting weekends",
+  },
+  "/guides/ai-resort-reels": {
+    name: "How to turn an AI resort reel into enquiries | RevCraft",
+    description:
+      "Plan a 15-second reel backwards from the action you want a guest to take. Give the viewer one reason to ask about a stay.",
+    breadcrumbs: [
+      ["Home", "/"],
+      ["Owner guides", "/guides"],
+      [
+        "How to turn an AI resort reel into enquiries",
+        "/guides/ai-resort-reels",
+      ],
+    ],
+    headline: "How to turn an AI resort reel into enquiries",
   },
 } as const;

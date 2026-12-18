@@ -263,3 +263,13 @@
 @media (max-width:660px) {
   #home { --scene-mobile: var(--compact); background-position: 65% center; }
 }
+
+#home h1 {font-size:clamp(2.4rem,4.5vw,5.1rem);max-width:16em;text-wrap:balance}
+@media(max-width:760px){#home h1{font-size:clamp(1.8rem,8vw,3rem)}}
+.local-example{margin:2rem 0;max-width:68ch;line-height:1.7}
+.local-example p{margin:.65rem 0}
+.local-example a,.owner-links a{display:inline-block;margin:.4rem 1rem .4rem 0;text-decoration:underline;text-decoration-color:#b68c49;text-underline-offset:.25em}
+.owner-links{padding-bottom:3rem}
+.owner-links article{padding:1.5rem 0;border-top:1px solid var(--line)}
+.owner-links p{max-width:68ch;line-height:1.7}
+#reel {scroll-margin-top:calc(var(--nav) + 1.5rem)}

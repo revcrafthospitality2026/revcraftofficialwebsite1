@@ -15,7 +15,7 @@ export default function Page() {
         <span aria-current="page">Ooty</span>
       </nav>
       <section className="wrap intro">
-        <h1>Digital marketing for Ooty hotels and hill stays</h1>
+        <h1>Digital marketing for hotels and resorts in Ooty</h1>
         <p>
           A family planning days around Ooty town needs different details from a
           couple looking for a quiet hillside stay. We build campaigns around
@@ -39,6 +39,10 @@ export default function Page() {
             advertised.
           </p>
 
+          <h2>How we promote Nilgiris hotels, cottages and homestays</h2><p>Separate Ooty town stays from hillside properties in Coonoor or Kotagiri. Show the actual town in the ad and include the approach, parking and stairs in a short arrival video.</p>
+          <h2>Questions from Ooty property owners</h2>
+          <h3>How do we market family rooms during school holidays?</h3><p>Show bed sizes, extra-bed charges and maximum occupancy beside the room price. Send each enquiry to a room that can accommodate the entire family.</p><h3>What should we do when weekdays are quiet?</h3><p>Compare midweek searches with available rooms. If searches are strong but bookings are weak, test the mobile checkout for an extra guest before increasing ad spend.</p>
+          <p><Link className="text-link" href="/guides/ooty-hotel-marketing">Read the Ooty marketing guide →</Link></p>
           <div className="related">
             <h2>Related services</h2>
             <Link href="/services/hotel-website-seo">

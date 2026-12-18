@@ -77,6 +77,7 @@ export function ServicePicker() {
                   </Link>
                 </h3>
                 <p>{summary}</p>
+                {slug==="ai-generated-videos" && <Link className="text-link" style={{position:"relative",zIndex:1,alignSelf:"flex-start"}} href="/services/ai-generated-videos#reel" prefetch={false}>Watch a 15-second reel →</Link>}
                 <details>
                   <summary>What’s included</summary>
                   <p>{scope}</p>

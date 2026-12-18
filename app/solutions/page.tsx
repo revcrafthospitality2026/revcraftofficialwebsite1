@@ -6,7 +6,7 @@ import DashboardPreview from "../components/DashboardPreview";
 import { ContactActions } from "../components/ContactButtons";
 
 export const metadata: Metadata = {
-  title: "Solutions",
+  title: "Hotel Distribution & Automation",
   description:
     "RevCraft's distribution and automation solutions — OTA management, channel manager operations, rate synchronization, and hospitality workflow automation.",
 };
