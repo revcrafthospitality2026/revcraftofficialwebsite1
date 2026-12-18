@@ -28,7 +28,7 @@ const inside = [
 
 export function Header() {
   const path = usePathname();
-  const home = path === "/" || path === "/for-owners";
+  const home = path === "/";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const header = useRef<HTMLElement>(null);
